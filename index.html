@@ -1,0 +1,2818 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" id="html-root">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertix Global Logistics — Minimize Costs. Transport Goods.</title>
+
+  <!-- Modern Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            tamil: ['"Noto Sans Tamil"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lime: '#e6fc52',          /* Exact electric lemon-yellow from screenshot */
+              'lime-hover': '#d7ed40',
+              yellow: '#facc15',
+              dark: '#0a0d14',
+              surface: '#151922',
+              card: '#1b202c',
+              border: 'rgba(255, 255, 255, 0.08)',
+              glass: 'rgba(255, 255, 255, 0.05)',
+              dock: '#161920',
+              input: '#222733'
+            }
+          },
+          boxShadow: {
+            'glow-lime': '0 0 28px -2px rgba(230, 252, 82, 0.45)',
+            'glow-yellow': '0 0 20px -2px rgba(250, 204, 21, 0.5)',
+            'dock': '0 24px 60px -10px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08)',
+            'card-glass': '0 8px 32px 0 rgba(0, 0, 0, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0a0d14;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #252c3b;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #394359;
+    }
+
+    /* Hero Background with container imagery matching picture */
+    .hero-container-layer {
+      position: absolute;
+      inset: 0;
+      background-image: url('hero-containers.jpg');
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    /* Atmospheric dark vignette mask */
+    .hero-overlay-mask {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right,
+          #0a0d14 0%,
+          #0a0d14 38%,
+          rgba(10, 13, 20, 0.92) 52%,
+          rgba(10, 13, 20, 0.55) 72%,
+          rgba(10, 13, 20, 0.2) 100%),
+        linear-gradient(to bottom,
+          rgba(10, 13, 20, 0.75) 0%,
+          rgba(10, 13, 20, 0.15) 35%,
+          rgba(10, 13, 20, 0.7) 80%,
+          #0a0d14 100%);
+      z-index: 1;
+    }
+
+    /* Glassmorphic cards */
+    .frosted-glass-pill {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .frosted-glass-pill:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(230, 252, 82, 0.35);
+    }
+
+    /* Central booking search capsule */
+    .dock-center-capsule {
+      background: #171b24;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Dock yellow notch anchor button */
+    .dock-notch-badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+    }
+
+    /* Pulse wave for live radar */
+    @keyframes ping-slow {
+      0% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+
+      80%,
+      100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    .animate-ping-slow {
+      animation: ping-slow 2.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Single-file authentication gate */
+    .auth-gate-bg {
+      background: radial-gradient(circle at 12% 18%, rgba(230, 252, 82, .09), transparent 26%), radial-gradient(circle at 86% 82%, rgba(86, 110, 255, .11), transparent 30%), #0a0d14;
+    }
+
+    .auth-grid-lines {
+      background-image: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    .auth-gate-card {
+      background: rgba(20, 23, 32, .86);
+      border: 1px solid rgba(255, 255, 255, .1);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .42);
+      backdrop-filter: blur(18px);
+    }
+
+    .auth-field {
+      background: #1b202c;
+      border: 1px solid rgba(255, 255, 255, .1);
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .auth-field:focus-within {
+      border-color: rgba(230, 252, 82, .75);
+      box-shadow: 0 0 0 3px rgba(230, 252, 82, .1);
+    }
+
+    .auth-field input {
+      outline: none;
+    }
+  </style>
+
+  <style id="vertix-operations-shell-styles">
+    #vertix-ops-launch{position:fixed;right:22px;bottom:22px;z-index:2147483600;border:1px solid rgba(10,13,20,.18);border-radius:999px;padding:12px 17px;background:#e6fc52;color:#10130a;font:750 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.35);cursor:pointer}
+    #vertix-ops-launch:hover{background:#f0ff7d;transform:translateY(-1px)}
+    #vertix-ops-overlay{position:fixed;inset:0;z-index:2147483610;display:flex;flex-direction:column;background:#0a0d14;color:#f4f6fa}
+    #vertix-ops-overlay[hidden]{display:none!important}
+    #vertix-ops-toolbar{flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 14px 6px 18px;background:#11151e;border-bottom:1px solid rgba(255,255,255,.12);font:650 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif}
+    #vertix-ops-close{border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 12px;background:#202634;color:#fff;font:650 12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+    #vertix-ops-close:hover{border-color:#e6fc52;color:#e6fc52}
+    #vertix-ops-frame{display:block;flex:1 1 auto;width:100%;height:0;min-height:0;border:0;background:#0a0d14}
+    @media(max-width:600px){#vertix-ops-launch{right:12px;bottom:12px;padding:11px 14px}}
+  </style>
+
+</head>
+
+<body
+  class="bg-[#0a0d14] text-slate-100 font-sans antialiased selection:bg-brand-lime selection:text-slate-950 min-h-screen">
+
+  <!-- ======================================================================= -->
+  <!-- SINGLE-FILE AUTHENTICATION FIRST SCREEN                                  -->
+  <!-- ======================================================================= -->
+  <section id="auth-gate" class="fixed inset-0 z-[100] auth-gate-bg overflow-y-auto">
+    <div class="absolute inset-0 auth-grid-lines pointer-events-none"></div>
+    <header class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
+      <a href="#" onclick="return false" class="flex items-center gap-3 group" aria-label="Vertix Global">
+        <span
+          class="w-8 h-8 flex items-center justify-center text-white group-hover:rotate-45 transition-transform duration-300"><svg
+            viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0l2.3 9.7L24 12l-9.7 2.3L12 24l-2.3-9.7L0 12l9.7-2.3L12 0z" />
+          </svg></span>
+        <span class="font-heading font-bold tracking-tight text-lg">VERTIX <span
+            class="text-slate-500 font-medium">GLOBAL</span></span>
+      </a>
+      <span class="text-xs text-slate-500">Global trade terminal</span>
+    </header>
+
+    <main class="relative z-10 min-h-[calc(100vh-88px)] flex items-center justify-center px-5 py-10">
+      <div class="w-full max-w-[1060px] grid lg:grid-cols-[.88fr_1.12fr] gap-6 items-stretch">
+        <section
+          class="hidden lg:flex rounded-3xl p-10 flex-col justify-between border border-white/10 bg-white/[.025] overflow-hidden relative">
+          <div class="absolute -right-28 -top-28 w-72 h-72 rounded-full border border-brand-lime/20"></div>
+          <div class="absolute -right-16 -top-16 w-48 h-48 rounded-full border border-brand-lime/20"></div>
+          <div>
+            <div
+              class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.2em] text-brand-lime">
+              <span class="w-2 h-2 rounded-full bg-brand-lime animate-pulse"></span>Built for forwarders
+            </div>
+            <h1 class="font-heading font-bold text-4xl leading-tight text-white mt-7">Move what<br><span
+                class="text-brand-lime">matters.</span></h1>
+            <p class="text-sm leading-7 text-slate-400 mt-5 max-w-xs">Your command center for transparent rates, live
+              shipment telemetry, and dependable delivery.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white/[.04] border border-white/5 p-4"><span
+                class="block font-heading text-2xl font-bold text-white">146k</span><span
+                class="block text-[10px] text-slate-500 mt-1">verified shippers</span></div>
+            <div class="rounded-2xl bg-white/[.04] border border-white/5 p-4"><span
+                class="block font-heading text-2xl font-bold text-brand-lime">99.4%</span><span
+                class="block text-[10px] text-slate-500 mt-1">on-time delivery</span></div>
+          </div>
+        </section>
+
+        <section class="auth-gate-card rounded-3xl p-6 sm:p-10">
+          <div class="max-w-md mx-auto">
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-white/[.04] border border-white/5 mb-8"><button
+                id="auth-tab-login" onclick="switchAuthMode('login')"
+                class="flex-1 text-center py-2 rounded-lg bg-white/10 text-white text-xs font-semibold">Demo
+                access</button><button id="auth-tab-signup" onclick="switchAuthMode('signup')"
+                class="flex-1 text-center py-2 rounded-lg text-slate-400 hover:text-white text-xs font-semibold transition-colors">About
+                demo</button></div>
+            <div id="auth-login-panel">
+              <div class="mb-8">
+                <p class="text-brand-lime text-[10px] uppercase tracking-[.2em] font-bold mb-3">Public demo</p>
+                <h2 class="font-heading text-3xl font-bold text-white">Explore Vertix</h2>
+                <p class="text-sm text-slate-400 mt-2">This UI-only preview does not authenticate users or collect credentials.</p>
+              </div>
+              <button type="button" onclick="enterApplication()"
+                class="w-full py-3.5 rounded-xl bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-sm shadow-glow-lime hover:-translate-y-0.5 transition-all">Explore
+                demo dashboard <span class="ml-1">→</span></button>
+            </div>
+            <div id="auth-signup-panel" class="hidden">
+              <div class="mb-8">
+                <p class="text-brand-lime text-[10px] uppercase tracking-[.2em] font-bold mb-3">UI-only preview</p>
+                <h2 class="font-heading text-3xl font-bold text-white">Accounts are not enabled</h2>
+                <p class="text-sm text-slate-400 mt-2">Connect a trusted authentication provider before enabling real accounts.</p>
+              </div>
+              <button type="button" onclick="enterApplication()"
+                class="w-full py-3.5 rounded-xl bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-sm shadow-glow-lime hover:-translate-y-0.5 transition-all">Explore
+                demo dashboard <span class="ml-1">→</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 1. TOP NAVIGATION BAR (FAITHFUL TO SCREENSHOT) -->
+  <!-- ========================================================================= -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+    <div class="max-w-[1400px] mx-auto px-6 lg:px-12 py-6 flex items-center justify-between">
+
+      <!-- Left Group: Faceted Star Compass Logo + Nav Links -->
+      <div class="flex items-center gap-10">
+        <!-- Minimalist 4-Point Star Compass Emblem (1:1 with picture) -->
+        <a href="#" class="flex items-center gap-3 group" title="Vertix Global">
+          <div
+            class="w-7 h-7 flex items-center justify-center text-white transition-transform duration-300 group-hover:rotate-45">
+            <svg class="w-7 h-7 text-white filter drop-shadow-[0_0_6px_rgba(255,255,255,0.4)]" viewBox="0 0 24 24"
+              fill="currentColor">
+              <!-- Exact 4-point faceted star compass from image -->
+              <path d="M12 0L14.3 9.7L24 12L14.3 14.3L12 24L9.7 14.3L0 12L9.7 9.7L12 0Z" />
+            </svg>
+          </div>
+        </a>
+
+        <!-- Spaced Navigation Links (Matching screenshot: Pricing, Services, Tools, Company) -->
+        <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-300">
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#tools" class="hover:text-white transition-colors">Tools</a>
+          <a href="#company" class="hover:text-white transition-colors">Company</a>
+          <a href="#auth-gate" id="nav-signin-btn" onclick="switchAuthMode('login'); return false;"
+            class="hover:text-brand-lime transition-colors flex items-center gap-1.5 text-xs bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-lime animate-pulse"></span>
+            Demo
+          </a>
+          <button id="nav-logout-btn" onclick="signOut()"
+            class="hidden hover:text-red-400 text-slate-400 transition-colors items-center gap-1.5 text-xs bg-red-500/10 hover:bg-red-500/20 px-3 py-1 rounded-full border border-red-500/30 font-medium">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span id="nav-logout-text">Log Out</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right Group: Language Toggle + Social Media Icons + Join Us Pill Button -->
+      <div class="flex items-center gap-6">
+
+        <!-- Language Toggle -->
+        <button id="lang-toggle" onclick="toggleLanguage()"
+          class="px-3 py-1 text-[11px] font-semibold rounded-full border border-white/20 text-slate-300 hover:border-brand-lime hover:text-brand-lime transition-all"
+          title="Switch to Tamil / ஆங்கிலம்">
+          <span id="lang-label">தமிழ்</span>
+        </button>
+
+        <!-- Social Icons (Instagram, X, Facebook) -->
+        <div class="flex items-center gap-4 text-slate-300">
+          <!-- Instagram -->
+          <a href="#" aria-label="Instagram" class="hover:text-white transition-colors hover:scale-110">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+
+          <!-- X (formerly Twitter) -->
+          <a href="#" aria-label="X Twitter" class="hover:text-white transition-colors hover:scale-110">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+          </a>
+
+          <!-- Facebook -->
+          <a href="#" aria-label="Facebook" class="hover:text-white transition-colors hover:scale-110">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036c-2.148 0-2.797 1.077-2.797 2.766v1.205h4.743l-.707 3.667h-4.036v7.98H9.101z" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Join Us / Login Button Container -->
+        <div id="auth-header-btn-slot">
+          <a href="#auth-gate" onclick="switchAuthMode('login'); return false;"
+            class="px-5 py-1.5 text-xs font-medium text-slate-300 border border-white/20 rounded-full hover:border-white/60 hover:text-white hover:bg-white/5 active:scale-95 transition-all inline-block">
+            Join us
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ========================================================================= -->
+  <!-- 2. HERO SECTION (1:1 FIDELITY WITH SCREENSHOT) -->
+  <!-- ========================================================================= -->
+  <section class="relative min-h-[960px] lg:min-h-screen flex flex-col justify-between pt-36 pb-12 overflow-hidden">
+
+    <!-- Background Container Image Layer + Atmospheric Gradient Mask -->
+    <div class="hero-container-layer"></div>
+    <div class="hero-overlay-mask"></div>
+
+    <!-- Hero Content (Left-Aligned Copy, Rating, and Lemon Yellow CTA) -->
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 w-full mt-4 md:mt-8">
+      <div class="max-w-2xl">
+
+        <!-- Main Headline (Tight leading, crisp typography) -->
+        <h1 class="text-4xl sm:text-6xl lg:text-[72px] font-bold text-white tracking-tight leading-[1.08] mb-5">
+          Minimize costs.<br>
+          Transport goods
+        </h1>
+
+        <!-- Subtitle Paragraph -->
+        <p class="text-sm sm:text-base text-slate-300 font-normal leading-relaxed mb-7 max-w-xl">
+          Simplifying global trade with cost-effective transport solutions, ensuring reliability, speed, and efficiency.
+        </p>
+
+        <!-- Social Proof: 5 Gold Stars & 146,824 Reviews -->
+        <div class="flex items-center gap-3 mb-8">
+          <div class="flex items-center text-amber-400 gap-1 text-sm sm:text-base">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <button onclick="openReviewsModal()"
+            class="text-xs sm:text-sm text-slate-300 hover:text-white flex items-center gap-1 group transition-colors">
+            <span class="font-semibold text-white">4.87</span> based on
+            <span
+              class="underline underline-offset-4 decoration-slate-500 group-hover:decoration-brand-lime font-medium">146,824
+              reviews</span>
+            <span class="text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+          </button>
+        </div>
+
+        <!-- Primary CTA: Bright Lemon-Yellow Pill Button -->
+        <div>
+          <button onclick="openQuoteModal()"
+            class="inline-flex items-center justify-center px-7 py-3.5 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-semibold text-sm sm:text-[15px] rounded-full shadow-glow-lime hover:scale-[1.02] active:scale-95 transition-all">
+            Request quote
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- 3. FLOATING BOOKING & MULTI-MODAL RATE DOCK (THE LOWER HERO WIDGET) -->
+    <!-- ========================================================================= -->
+    <div class="relative z-20 w-full max-w-[1320px] mx-auto px-4 sm:px-6 mt-16 md:mt-12">
+
+      <!-- Unified Outer Console Container -->
+      <div class="relative">
+
+        <!-- Top Half: [Left Glass Card] + [Center Elevated Search Matrix with Notch] + [Right Glass Card] -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+
+          <!-- LEFT FLANK: Frosted Glass Card for Trucks & Local -->
+          <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+
+            <!-- Trucks Button -->
+            <button onclick="filterTransportMode('trucks')" id="mode-btn-trucks"
+              class="frosted-glass-pill rounded-2xl p-3 flex flex-col justify-between h-[74px] transition-all text-left group">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-300 group-hover:text-brand-lime transition-colors">
+                  <!-- Truck Icon -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8h4l3 3v5a1 1 0 01-1 1h-1" />
+                  </svg>
+                </span>
+                <span class="text-xs font-medium text-slate-300">Trucks</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-white tracking-wide" id="num-trucks">31,081</span>
+              </div>
+            </button>
+
+            <!-- Local Delivery Button -->
+            <button onclick="filterTransportMode('local')" id="mode-btn-local"
+              class="frosted-glass-pill rounded-2xl p-3 flex flex-col justify-between h-[74px] transition-all text-left group">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-300 group-hover:text-brand-lime transition-colors">
+                  <!-- Car / Van Icon -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M8 7h8m-8 4h4m-8 7a2 2 0 11-4 0 2 2 0 014 0zm14 0a2 2 0 11-4 0 2 2 0 014 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 13V8a2 2 0 012-2h10l4 5v4a1 1 0 01-1 1h-2" />
+                  </svg>
+                </span>
+                <span class="text-xs font-medium text-slate-300">Local</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-white tracking-wide" id="num-local">215,076</span>
+              </div>
+            </button>
+
+          </div>
+
+
+          <!-- CENTER: Elevated Dark Rounded Card with Yellow Anchor Emblem Notch -->
+          <div class="lg:col-span-6 relative">
+
+            <!-- Raised Top Notch with Lemon-Yellow Anchor Emblem -->
+            <div class="dock-notch-badge">
+              <button onclick="triggerQuickQuote()" title="Search & Calculate Rates"
+                class="w-9 h-9 rounded-full bg-brand-lime hover:bg-brand-lime-hover text-slate-950 flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all">
+                <!-- Anchor / Ship Port Emblem matching image -->
+                <svg class="w-4 h-4 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 2a2.5 2.5 0 00-2.5 2.5c0 .93.52 1.74 1.28 2.16L10.5 7H7a1 1 0 00-1 1v1h12V8a1 1 0 00-1-1h-3.5l-.28-.34A2.49 2.49 0 0014.5 4.5 2.5 2.5 0 0012 2zm-1 8h2v9.75l4.88-2.82a1 1 0 00.5-.87V13h2v3.06a3 3 0 01-1.5 2.6l-5.88 3.4v-1.12h0a1 1 0 01-.5.06h-1a1 1 0 01-.5-.06v1.12l-5.88-3.4A3 3 0 015 16.06V13h2v2.06c0 .36.19.69.5.87l4.88 2.82V10h-.38z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Inputs Box (2 Rows × 2 Columns matching screenshot) -->
+            <div class="dock-center-capsule rounded-2xl p-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+
+                <!-- Input 1: Source (Pin Icon + Source) -->
+                <div class="relative">
+                  <div onclick="togglePortDropdown('source')"
+                    class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#202531] hover:bg-[#272d3c] border border-white/5 transition-all cursor-pointer">
+                    <!-- Location Pin Icon -->
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <input type="text" id="val-source" value="Source"
+                      class="w-full bg-transparent text-xs sm:text-[13px] text-slate-200 font-medium focus:outline-none cursor-pointer truncate"
+                      readonly>
+                  </div>
+
+                  <!-- Autocomplete Source Port Dropdown (Tamil Nadu Hubs) -->
+                  <div id="drop-source"
+                    class="hidden absolute top-full left-0 right-0 mt-1.5 bg-[#171b24] border border-slate-700/80 rounded-xl shadow-2xl p-1 z-50 text-xs max-h-48 overflow-y-auto">
+                    <div onclick="pickPort('source', 'Chennai Port (INMAA)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Chennai Port</span><span class="text-brand-lime font-mono">INMAA</span>
+                    </div>
+                    <div onclick="pickPort('source', 'VOC Port Tuticorin (INTUT)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>V.O.C Tuticorin</span><span class="text-brand-lime font-mono">INTUT</span>
+                    </div>
+                    <div onclick="pickPort('source', 'Coimbatore Inland Hub (INCJB)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Coimbatore Logistics Hub</span><span class="text-brand-lime font-mono">INCJB</span>
+                    </div>
+                    <div onclick="pickPort('source', 'Ennore Port (INKAT)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Kamarajar Port Ennore</span><span class="text-brand-lime font-mono">INKAT</span>
+                    </div>
+                    <div onclick="pickPort('source', 'Madurai Express Cargo (INIXM)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Madurai Cargo Terminal</span><span class="text-brand-lime font-mono">INIXM</span>
+                    </div>
+                    <div onclick="pickPort('source', 'Hosur Industrial Hub (INHSU)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Hosur Industrial Complex</span><span class="text-brand-lime font-mono">INHSU</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Input 2: Target (Pin Icon + Target) -->
+                <div class="relative">
+                  <div onclick="togglePortDropdown('target')"
+                    class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#202531] hover:bg-[#272d3c] border border-white/5 transition-all cursor-pointer">
+                    <!-- Location Pin Icon -->
+                    <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <input type="text" id="val-target" value="Target"
+                      class="w-full bg-transparent text-xs sm:text-[13px] text-slate-200 font-medium focus:outline-none cursor-pointer truncate"
+                      readonly>
+                  </div>
+
+                  <!-- Autocomplete Target Port Dropdown (Tamil Nadu Hubs) -->
+                  <div id="drop-target"
+                    class="hidden absolute top-full left-0 right-0 mt-1.5 bg-[#171b24] border border-slate-700/80 rounded-xl shadow-2xl p-1 z-50 text-xs max-h-48 overflow-y-auto">
+                    <div onclick="pickPort('target', 'VOC Port Tuticorin (INTUT)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>V.O.C Tuticorin</span><span class="text-brand-lime font-mono">INTUT</span>
+                    </div>
+                    <div onclick="pickPort('target', 'Coimbatore Logistics (INCJB)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Coimbatore Hub</span><span class="text-brand-lime font-mono">INCJB</span>
+                    </div>
+                    <div onclick="pickPort('target', 'Madurai Terminal (INIXM)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Madurai Terminal</span><span class="text-brand-lime font-mono">INIXM</span>
+                    </div>
+                    <div onclick="pickPort('target', 'Salem Steel Hub (INSXV)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Salem Steel Corridor</span><span class="text-brand-lime font-mono">INSXV</span>
+                    </div>
+                    <div onclick="pickPort('target', 'Tiruchirappalli ICD (INTRZ)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Trichy Central Hub</span><span class="text-brand-lime font-mono">INTRZ</span>
+                    </div>
+                    <div onclick="pickPort('target', 'Chennai Port (INMAA)')"
+                      class="p-2 hover:bg-white/10 rounded-lg cursor-pointer flex justify-between">
+                      <span>Chennai Port</span><span class="text-brand-lime font-mono">INMAA</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Input 3: Date (Calendar Icon + July 07, 2025) -->
+                <div
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#202531] hover:bg-[#272d3c] border border-white/5 transition-all">
+                  <!-- Calendar Icon -->
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <input type="text" id="val-date" value="July 07, 2025"
+                    class="w-full bg-transparent text-xs sm:text-[13px] text-slate-200 font-medium focus:outline-none cursor-pointer"
+                    onclick="openDateModal()">
+                </div>
+
+                <!-- Input 4: Cargo Spec (Cube Icon + 100kg/0.5m³) -->
+                <div onclick="openCargoSpecModal()"
+                  class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[#202531] hover:bg-[#272d3c] border border-white/5 transition-all cursor-pointer">
+                  <!-- Box / Cube Icon -->
+                  <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                  </svg>
+                  <span id="val-spec"
+                    class="text-xs sm:text-[13px] text-slate-200 font-medium truncate">100kg/0.5m³</span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- RIGHT FLANK: Frosted Glass Card for Trains & Airplanes -->
+          <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+
+            <!-- Trains Button -->
+            <button onclick="filterTransportMode('trains')" id="mode-btn-trains"
+              class="frosted-glass-pill rounded-2xl p-3 flex flex-col justify-between h-[74px] transition-all text-left group">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-300 group-hover:text-brand-lime transition-colors">
+                  <!-- Train Icon -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 8V6a2 2 0 012-2h12a2 2 0 012 2v2m-16 0h16m-16 0v7a3 3 0 003 3h10a3 3 0 003-3V8m-14 3h.01M17 11h.01M9 16l-2 3m8-3l2 3" />
+                  </svg>
+                </span>
+                <span class="text-xs font-medium text-slate-300">Trains</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-white tracking-wide" id="num-trains">5,053</span>
+              </div>
+            </button>
+
+            <!-- Airplanes Button -->
+            <button onclick="filterTransportMode('airplanes')" id="mode-btn-airplanes"
+              class="frosted-glass-pill rounded-2xl p-3 flex flex-col justify-between h-[74px] transition-all text-left group">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-300 group-hover:text-brand-lime transition-colors">
+                  <!-- Airplane Icon -->
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </span>
+                <span class="text-xs font-medium text-slate-300">Airplanes</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs sm:text-sm font-semibold text-white tracking-wide" id="num-airplanes">1,875</span>
+              </div>
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Bottom Half: Live Trade Lanes Strip (Tamil Nadu Intra-State Corridors) -->
+        <div
+          class="mt-2.5 bg-[#141720] border border-white/10 rounded-2xl p-2 sm:p-2.5 shadow-2xl overflow-x-auto custom-scrollbar">
+          <div class="grid grid-cols-5 min-w-[760px] gap-2 text-left">
+
+            <!-- Route 1: FCL • 20'ST | Chennai ➔ Tuticorin -->
+            <button
+              onclick="applyTradeLane('Chennai Port (INMAA)', 'VOC Port Tuticorin (INTUT)', 'FCL • 20\'ST')"
+              class="p-2 sm:p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-transparent hover:border-brand-lime/30 transition-all text-left group">
+              <div class="text-[10px] text-slate-400 font-mono mb-1 flex justify-between">
+                <span>FCL • 20'ST</span>
+                <span class="text-brand-lime font-bold" id="lane-price-1">Calculating…</span>
+              </div>
+              <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Chennai</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>Tuticorin</span>
+              </div>
+            </button>
+
+            <!-- Route 2: FCL • 40'ST | Coimbatore ➔ Chennai -->
+            <button
+              onclick="applyTradeLane('Coimbatore Inland Hub (INCJB)', 'Chennai Port (INMAA)', 'FCL • 40\'ST')"
+              class="p-2 sm:p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-transparent hover:border-brand-lime/30 transition-all text-left group">
+              <div class="text-[10px] text-slate-400 font-mono mb-1 flex justify-between">
+                <span>FCL • 40'ST</span>
+                <span class="text-brand-lime font-bold" id="lane-price-2">Calculating…</span>
+              </div>
+              <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Coimbatore</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>Chennai</span>
+              </div>
+            </button>
+
+            <!-- Route 3: LCL • 40'ST | Madurai ➔ Tuticorin -->
+            <button
+              onclick="applyTradeLane('Madurai Terminal (INIXM)', 'VOC Port Tuticorin (INTUT)', 'LCL • 40\'ST')"
+              class="p-2 sm:p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-transparent hover:border-brand-lime/30 transition-all text-left group">
+              <div class="text-[10px] text-slate-400 font-mono mb-1 flex justify-between">
+                <span>LCL • 40'ST</span>
+                <span class="text-brand-lime font-bold" id="lane-price-3">Calculating…</span>
+              </div>
+              <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Madurai</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>Tuticorin</span>
+              </div>
+            </button>
+
+            <!-- Route 4: LCL • 20'ST | Salem ➔ Ennore -->
+            <button
+              onclick="applyTradeLane('Salem Steel Corridor (INSXV)', 'Ennore Port (INKAT)', 'LCL • 20\'ST')"
+              class="p-2 sm:p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-transparent hover:border-brand-lime/30 transition-all text-left group">
+              <div class="text-[10px] text-slate-400 font-mono mb-1 flex justify-between">
+                <span>LCL • 20'ST</span>
+                <span class="text-brand-lime font-bold" id="lane-price-4">Calculating…</span>
+              </div>
+              <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Salem</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>Ennore</span>
+              </div>
+            </button>
+
+            <!-- Route 5: FCL • 20'ST | Tiruchirappalli ➔ Chennai -->
+            <button
+              onclick="applyTradeLane('Tiruchirappalli ICD (INTRZ)', 'Chennai Port (INMAA)', 'FCL • 20\'ST')"
+              class="p-2 sm:p-2.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.07] border border-transparent hover:border-brand-lime/30 transition-all text-left group">
+              <div class="text-[10px] text-slate-400 font-mono mb-1 flex justify-between">
+                <span>FCL • 20'ST</span>
+                <span class="text-brand-lime font-bold" id="lane-price-5">Calculating…</span>
+              </div>
+              <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Trichy</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>Chennai</span>
+              </div>
+            </button>
+          </div>
+        </div>       <div class="text-xs font-medium text-slate-200 group-hover:text-white flex items-center gap-1 truncate">
+                <span>Busan</span>
+                <span>🇰🇷</span>
+                <span class="text-slate-500 group-hover:text-brand-lime">➔</span>
+                <span>🇧🇷</span>
+                <span>São Paulo</span>
+              </div>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 4. REAL-TIME FLEET TELEMETRY & AIS RADAR TRACKING -->
+  <!-- ========================================================================= -->
+  <section class="py-24 bg-[#0a0d14] border-t border-white/5 relative" id="radar">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <div
+            class="flex items-center gap-2 text-brand-lime text-xs font-mono font-semibold uppercase tracking-wider mb-2">
+            <span class="w-2 h-2 rounded-full bg-brand-lime animate-ping"></span>
+            Global Fleet Operations
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold font-heading text-white">
+            Live Container & Vessel Tracker
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          Track container freight, port vessels, intermodal rail, and heavy fleet trucks across Tamil Nadu logistics corridors with sub-minute telemetry.
+        </p>
+      </div>
+
+      <!-- Quick B/L Search & Sample Buttons -->
+      <div class="bg-[#141720] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+          <div class="flex-1 relative">
+            <input type="text" id="track-query" value="TN-MAA-98214"
+              placeholder="Enter B/L or Container Number (e.g. TN-MAA-98214)"
+              class="w-full bg-[#1b202c] border border-white/10 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-brand-lime">
+          </div>
+          <button onclick="runTrackingSearch()"
+            class="px-8 py-3 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-xs sm:text-sm rounded-xl shadow-glow-lime transition-all">
+            Track Cargo Telemetry
+          </button>
+        </div>
+
+        <!-- Sample Quick Click Pills (Tamil Nadu Fleet Shipments) -->
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-8">
+          <span>TN Fleet Shipments:</span>
+          <button onclick="setTrackCode('TN-MAA-98214')"
+            class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-mono">TN-MAA-98214 (Chennai ➔ Tuticorin)</button>
+          <button onclick="setTrackCode('TN-CJB-59120')"
+            class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-mono">TN-CJB-59120 (Coimbatore ➔ Ennore)</button>
+          <button onclick="setTrackCode('TN-TUT-62910')"
+            class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-mono">TN-TUT-62910 (Tuticorin Coastal Express)</button>
+        </div>
+
+        <!-- TAMIL NADU RADAR AIS TELEMETRY MAP (Matching Screenshot Aesthetics) -->
+        <div class="mb-8 rounded-2xl bg-[#090c12] border border-white/10 p-4 sm:p-6 relative overflow-hidden shadow-2xl">
+          <!-- Radar Header / Coordinates HUD -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-lime animate-ping"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-lime">RADAR COVERAGE: TAMIL NADU CORRIDOR</span>
+            </div>
+            <div class="text-[11px] font-mono text-slate-400">
+              COORDINATES: <span class="text-slate-200">11.1271° N, 78.6569° E</span> | ACTIVE NODES: <span class="text-brand-lime font-bold">14 FLEETS</span>
+            </div>
+          </div>
+
+          <!-- Interactive SVG Tactical Radar Map of Tamil Nadu -->
+          <div class="relative w-full h-[360px] sm:h-[420px] rounded-xl bg-[#0b0e17] border border-white/5 overflow-hidden flex items-center justify-center">
+            
+            <!-- Radar Background Grid Lines -->
+            <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <pattern id="radarGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#22d3ee" stroke-width="0.5" stroke-opacity="0.3"/>
+                </pattern>
+                <radialGradient id="radarSweepGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e6fc52" stop-opacity="0.25"/>
+                  <stop offset="70%" stop-color="#e6fc52" stop-opacity="0.05"/>
+                  <stop offset="100%" stop-color="#e6fc52" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#radarGrid)" />
+              <!-- Radar Circles -->
+              <circle cx="50%" cy="50%" r="90" fill="none" stroke="#e6fc52" stroke-width="0.75" stroke-dasharray="4 4" opacity="0.4"/>
+              <circle cx="50%" cy="50%" r="170" fill="none" stroke="#e6fc52" stroke-width="0.75" stroke-dasharray="6 6" opacity="0.25"/>
+              <circle cx="50%" cy="50%" r="240" fill="none" stroke="#22d3ee" stroke-width="0.5" opacity="0.15"/>
+              <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#e6fc52" stroke-width="0.5" stroke-opacity="0.2"/>
+              <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#e6fc52" stroke-width="0.5" stroke-opacity="0.2"/>
+            </svg>
+
+            <!-- Rotating Radar Sweep Line -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-[500px] h-[500px] rounded-full animate-spin" style="animation-duration: 8s; background: conic-gradient(from 0deg, transparent 75%, rgba(230, 252, 82, 0.22) 100%);"></div>
+            </div>
+
+            <!-- Tamil Nadu State Contour & Freight Corridors Vector -->
+            <svg viewBox="0 0 700 500" class="w-full h-full relative z-10 filter drop-shadow-[0_0_12px_rgba(0,0,0,0.8)]">
+              <!-- Coastline / Bay of Bengal indication -->
+              <path d="M 470 20 Q 510 110, 490 200 T 520 330 T 450 480" fill="none" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.4" />
+              <text x="530" y="240" fill="#0284c7" font-size="11" font-family="monospace" opacity="0.6" letter-spacing="2">BAY OF BENGAL</text>
+
+              <!-- Main Freight Highway & Shipping Corridors -->
+              <!-- Chennai to Tuticorin Coastal Sea Route -->
+              <path d="M 480 90 Q 520 220, 440 430" fill="none" stroke="#e6fc52" stroke-width="2" stroke-dasharray="6 4" class="animate-pulse">
+                <animate attributeName="stroke-dashoffset" from="100" to="0" dur="5s" repeatCount="indefinite" />
+              </path>
+
+              <!-- Chennai to Coimbatore Inland Expressway -->
+              <path d="M 480 90 L 370 170 L 250 240" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.75" />
+              
+              <!-- Coimbatore to Tuticorin via Madurai -->
+              <path d="M 250 240 L 330 330 L 440 430" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 3" opacity="0.75" />
+
+              <!-- Salem to Ennore / Chennai Link -->
+              <path d="M 320 200 L 485 70" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5" />
+
+              <!-- Trichy Central Hub Connections -->
+              <path d="M 370 260 L 480 90" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 3" opacity="0.4" />
+              <path d="M 370 260 L 440 430" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 3" opacity="0.4" />
+
+              <!-- ACTIVE SHIPMENT 1: Live Vessel off Cuddalore Coast -->
+              <g class="cursor-pointer" onclick="setTrackCode('TN-MAA-98214')">
+                <circle cx="505" cy="220" r="14" fill="#e6fc52" opacity="0.18" class="animate-ping" />
+                <circle cx="505" cy="220" r="6" fill="#e6fc52" stroke="#0a0d14" stroke-width="2" />
+                <!-- Vessel Icon -->
+                <path d="M 500 216 L 510 216 L 508 224 L 502 224 Z" fill="#0a0d14" />
+                <rect x="518" y="210" width="160" height="26" rx="6" fill="#151922" stroke="#e6fc52" stroke-width="0.8" opacity="0.95" />
+                <text x="525" y="222" fill="#ffffff" font-size="9" font-family="monospace" font-weight="bold">⚓ M.V. Thamirabarani</text>
+                <text x="525" y="232" fill="#e6fc52" font-size="8" font-family="monospace">22.8 kts • In Transit</text>
+              </g>
+
+              <!-- ACTIVE SHIPMENT 2: Freight Train / Road Fleet near Salem -->
+              <g class="cursor-pointer" onclick="setTrackCode('TN-CJB-59120')">
+                <circle cx="310" cy="195" r="10" fill="#38bdf8" opacity="0.25" class="animate-pulse" />
+                <circle cx="310" cy="195" r="5" fill="#38bdf8" stroke="#0a0d14" stroke-width="1.5" />
+                <rect x="230" y="155" width="135" height="24" rx="5" fill="#151922" stroke="#38bdf8" stroke-width="0.8" opacity="0.9" />
+                <text x="236" y="167" fill="#ffffff" font-size="9" font-family="monospace" font-weight="bold">🚛 Express Intermodal 44</text>
+                <text x="236" y="176" fill="#38bdf8" font-size="8" font-family="monospace">Coimbatore ➔ Ennore</text>
+              </g>
+
+              <!-- ACTIVE SHIPMENT 3: Tuticorin Cargo Shuttle -->
+              <g class="cursor-pointer" onclick="setTrackCode('TN-TUT-62910')">
+                <circle cx="435" cy="410" r="10" fill="#f59e0b" opacity="0.25" class="animate-ping" />
+                <circle cx="435" cy="410" r="5" fill="#f59e0b" stroke="#0a0d14" stroke-width="1.5" />
+                <rect x="310" y="420" width="130" height="24" rx="5" fill="#151922" stroke="#f59e0b" stroke-width="0.8" opacity="0.9" />
+                <text x="316" y="432" fill="#ffffff" font-size="9" font-family="monospace" font-weight="bold">🚢 VOC Tug Shuttle-08</text>
+                <text x="316" y="441" fill="#f59e0b" font-size="8" font-family="monospace">Port Terminal Moored</text>
+              </g>
+
+              <!-- HUB 1: Chennai Port (INMAA) -->
+              <g class="cursor-pointer" onclick="pickPort('source', 'Chennai Port (INMAA)')">
+                <circle cx="480" cy="90" r="7" fill="#e6fc52" stroke="#ffffff" stroke-width="2" />
+                <rect x="495" y="78" width="130" height="24" rx="5" fill="#181d28" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                <text x="502" y="90" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">CHENNAI PORT</text>
+                <text x="502" y="99" fill="#94a3b8" font-size="8" font-family="monospace">INMAA • Berth 1-12 Active</text>
+              </g>
+
+              <!-- HUB 2: VOC Port Tuticorin (INTUT) -->
+              <g class="cursor-pointer" onclick="pickPort('target', 'VOC Port Tuticorin (INTUT)')">
+                <circle cx="440" cy="430" r="7" fill="#e6fc52" stroke="#ffffff" stroke-width="2" />
+                <rect x="455" y="420" width="140" height="24" rx="5" fill="#181d28" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                <text x="462" y="432" fill="#ffffff" font-size="10" font-family="monospace" font-weight="bold">VOC TUTICORIN</text>
+                <text x="462" y="441" fill="#94a3b8" font-size="8" font-family="monospace">INTUT • Deep Sea Gateway</text>
+              </g>
+
+              <!-- HUB 3: Coimbatore Inland Hub (INCJB) -->
+              <g class="cursor-pointer">
+                <circle cx="250" cy="240" r="6" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5" />
+                <rect x="135" y="228" width="105" height="24" rx="5" fill="#181d28" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                <text x="142" y="240" fill="#ffffff" font-size="9" font-family="monospace" font-weight="bold">COIMBATORE ICD</text>
+                <text x="142" y="249" fill="#94a3b8" font-size="8" font-family="monospace">INCJB • Textile Rail</text>
+              </g>
+
+              <!-- HUB 4: Madurai Terminal (INIXM) -->
+              <g class="cursor-pointer">
+                <circle cx="330" cy="330" r="5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5" />
+                <rect x="235" y="325" width="85" height="20" rx="4" fill="#181d28" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                <text x="240" y="338" fill="#ffffff" font-size="8" font-family="monospace">MADURAI HUB</text>
+              </g>
+
+              <!-- HUB 5: Tiruchirappalli (INTRZ) -->
+              <g class="cursor-pointer">
+                <circle cx="370" cy="260" r="5" fill="#a855f7" stroke="#ffffff" stroke-width="1.5" />
+                <text x="382" y="264" fill="#cbd5e1" font-size="9" font-family="monospace">TRICHY CENTRAL</text>
+              </g>
+
+              <!-- HUB 6: Salem (INSXV) -->
+              <g class="cursor-pointer">
+                <circle cx="320" cy="200" r="5" fill="#22c55e" stroke="#ffffff" stroke-width="1.5" />
+                <text x="332" y="204" fill="#cbd5e1" font-size="9" font-family="monospace">SALEM STEEL</text>
+              </g>
+
+              <!-- HUB 7: Ennore Port (INKAT) -->
+              <g class="cursor-pointer">
+                <circle cx="488" cy="68" r="5" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5" />
+                <text x="498" y="65" fill="#38bdf8" font-size="9" font-family="monospace">KAMARAJAR ENNORE</text>
+              </g>
+            </svg>
+
+            <!-- Bottom Left Legend matching screenshot style -->
+            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 flex flex-wrap items-center gap-3 px-3 py-2 rounded-xl bg-[#141720]/90 border border-white/10 text-[10px] font-mono text-slate-300 backdrop-blur-sm">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-brand-lime"></span> Coastal Vessel Routes</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38bdf8]"></span> Inland Freight Corridors</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span> Southern Intermodal Rail</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Journey Milestone Progression -->
+        <div class="border-t border-white/10 pt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs text-brand-lime font-mono uppercase tracking-wider block">VESSEL VOYAGE STATUS</span>
+              <h3 class="text-xl font-bold text-white font-heading" id="display-shipment-id">TN-MAA-98214 — MV Munich
+                Maersk</h3>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="text-xs text-slate-400 block">DESTINATION ETA</span>
+              <span class="text-sm font-bold text-brand-lime font-mono">Today 21:30 IST • VOC Port Tuticorin</span>
+            </div>
+          </div>
+
+          <!-- 5-Stage Interactive Progress Bar -->
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-brand-lime/30">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="w-6 h-6 rounded-full bg-brand-lime text-slate-950 text-xs font-bold flex items-center justify-center">✓</span>
+                <span class="text-[10px] text-slate-400 font-mono">02 Jul 08:30</span>
+              </div>
+              <p class="text-xs font-bold text-white">Factory Gate-Out</p>
+              <p class="text-[11px] text-slate-400">Sriperumbudur Auto Hub</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-brand-lime/30">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="w-6 h-6 rounded-full bg-brand-lime text-slate-950 text-xs font-bold flex items-center justify-center">✓</span>
+                <span class="text-[10px] text-slate-400 font-mono">04 Jul 14:10</span>
+              </div>
+              <p class="text-xs font-bold text-white">Port Terminal In</p>
+              <p class="text-[11px] text-slate-400">Chennai Port Container Terminal (CITPL)</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-brand-lime/30">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="w-6 h-6 rounded-full bg-brand-lime text-slate-950 text-xs font-bold flex items-center justify-center">✓</span>
+                <span class="text-[10px] text-slate-400 font-mono">07 Jul 03:45</span>
+              </div>
+              <p class="text-xs font-bold text-white">Vessel Departure</p>
+              <p class="text-[11px] text-slate-400">Coastal Vessel M.V. Thamirabarani</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-brand-lime/10 border border-brand-lime">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="w-6 h-6 rounded-full bg-white text-slate-950 text-xs font-bold flex items-center justify-center animate-pulse">⚓</span>
+                <span class="text-[10px] text-brand-lime font-mono font-bold">LIVE AIS</span>
+              </div>
+              <p class="text-xs font-bold text-brand-lime">Transit: Coromandel Coast / Bay of Bengal</p>
+              <p class="text-[11px] text-slate-200">22.8 knots • Off Cuddalore Coast (11.75°N, 79.77°E)</p>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 opacity-60">
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="w-6 h-6 rounded-full bg-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center">5</span>
+                <span class="text-[10px] text-slate-500 font-mono">ETA 21:30</span>
+              </div>
+              <p class="text-xs font-bold text-white">Inbound Tuticorin</p>
+              <p class="text-[11px] text-slate-400">V.O. Chidambaranar Port (INTUT)</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 5. PRICING & COST MINIMIZATION ENGINE -->
+  <!-- ========================================================================= -->
+  <section class="py-24 bg-[#0d1017] border-t border-white/5" id="pricing">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs uppercase font-mono font-bold tracking-widest text-brand-lime">Autonomous Rate
+          Optimization</span>
+        <h2 class="text-3xl sm:text-5xl font-bold font-heading text-white mt-2">
+          Transparent Landed Cost.<br>Zero Hidden Demurrage.
+        </h2>
+        <p class="text-slate-400 text-sm mt-3">
+          Legacy forwarders markup ocean and air rates by 30%. Vertix gives direct carrier contract access with
+          guaranteed space allocation.
+        </p>
+      </div>
+
+      <!-- Pricing Plans Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Plan 1: Spot Shipper -->
+        <div
+          class="bg-[#141720] border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-white/20 transition-all">
+          <div>
+            <span class="text-xs uppercase font-mono font-bold text-slate-400">On-Demand B2B</span>
+            <h3 class="text-2xl font-bold text-white mt-1 mb-4">Spot Booking</h3>
+            <div class="text-3xl font-heading font-bold text-white mb-6">
+              Instant Rates <span class="text-xs text-slate-400 font-normal">/ booking fee ₹0</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-6">
+              Ideal for agile shippers, importers, and e-commerce brands needing immediate spot quotes on ocean, air, or
+              drayage.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-3 border-t border-white/10 pt-6">
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Real-time spot market bidding
+              </li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Automated Digital Bill of
+                Lading</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> 72-hour price lock guarantee
+              </li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Standard GPS tracking portal
+              </li>
+            </ul>
+          </div>
+          <button onclick="openQuoteModal()"
+            class="w-full mt-8 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all">
+            Get Spot Quote
+          </button>
+        </div>
+
+        <!-- Plan 2: Enterprise Freight (Highlighted with Lime) -->
+        <div
+          class="bg-[#181d28] border-2 border-brand-lime rounded-3xl p-8 flex flex-col justify-between shadow-glow-lime relative">
+          <div
+            class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-brand-lime text-slate-950 font-bold text-[10px] uppercase tracking-wider rounded-full">
+            Most Popular
+          </div>
+          <div>
+            <span class="text-xs uppercase font-mono font-bold text-brand-lime">High Volume Enterprise</span>
+            <h3 class="text-2xl font-bold text-white mt-1 mb-4">Contract Volume</h3>
+            <div class="text-3xl font-heading font-bold text-white mb-6">
+              Custom Matrix <span class="text-xs text-brand-lime font-normal">(-34% volume tier)</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-6">
+              Engineered for manufacturers, automotive, and retail conglomerates shipping 20+ TEUs or 5+ tons monthly.
+            </p>
+            <ul class="text-xs text-slate-200 space-y-3 border-t border-white/10 pt-6">
+              <li class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Guaranteed container
+                space during peak season</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Direct carrier API
+                integration (EDI / Webhooks)</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Free 14-day demurrage
+                detention waiver</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Dedicated 24/7 port
+                ops account manager</li>
+            </ul>
+          </div>
+          <button onclick="openQuoteModal()"
+            class="w-full mt-8 py-3 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-xs rounded-xl shadow transition-all">
+            Request Enterprise Terms
+          </button>
+        </div>
+
+        <!-- Plan 3: Carrier Network -->
+        <div
+          class="bg-[#141720] border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-white/20 transition-all">
+          <div>
+            <span class="text-xs uppercase font-mono font-bold text-slate-400">Carrier & Fleet Partner</span>
+            <h3 class="text-2xl font-bold text-white mt-1 mb-4">Carrier Network</h3>
+            <div class="text-3xl font-heading font-bold text-white mb-6">
+              Fleet Portal <span class="text-xs text-slate-400 font-normal">/ Net 7 Day QuickPay</span>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed mb-6">
+              For motor carriers, ocean vessel operators, and drayage truckers looking to eliminate empty backhaul
+              miles.
+            </p>
+            <ul class="text-xs text-slate-300 space-y-3 border-t border-white/10 pt-6">
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Guaranteed freight dispatch
+                loads</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> QuickPay fuel card advances
+              </li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Automated detention payment
+                audits</li>
+              <li class="flex items-center gap-2"><span class="text-brand-lime">✓</span> Free mobile driver telematics
+                app</li>
+            </ul>
+          </div>
+          <button onclick="openJoinModal()"
+            class="w-full mt-8 py-3 bg-white/10 hover:bg-white/20 text-white font-bold text-xs rounded-xl transition-all">
+            Join as Carrier
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 6. INTERACTIVE RATE CALCULATOR TOOL (TOOLS SECTION) -->
+  <!-- ========================================================================= -->
+  <section class="py-24 bg-[#0a0d14] border-t border-white/5" id="tools">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="bg-[#141720] border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <div class="lg:col-span-5">
+            <span class="text-xs uppercase font-mono font-bold text-brand-lime">Interactive Cost Optimization</span>
+            <h2 class="text-3xl sm:text-4xl font-bold font-heading text-white mt-2 mb-4">
+              Monthly Volume Calculator
+            </h2>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Drag the volume slider to see how AI spot pooling and multimodal rail integration systematically slash
+              landed shipping costs.
+            </p>
+
+            <div class="mb-6">
+              <div class="flex justify-between text-xs text-slate-300 mb-2 font-medium">
+                <span>Monthly Shipping Volume</span>
+                <span class="text-brand-lime font-bold font-mono text-base" id="slider-label">45 Containers (TEU)</span>
+              </div>
+              <input type="range" min="2" max="250" value="45" id="vol-range"
+                oninput="updateVolumeSimulation(this.value)"
+                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-lime">
+              <div class="flex justify-between text-[11px] text-slate-500 mt-2">
+                <span>2 TEU (Mid Shippers)</span>
+                <span>120 TEU (Regional)</span>
+                <span>250+ TEU (Multinational)</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-400">
+              <div class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Automated Empty-Mile
+                Elimination</div>
+              <div class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Direct Marine
+                Alliance Contract Allocation</div>
+              <div class="flex items-center gap-2"><span class="text-brand-lime font-bold">✓</span> Paperless Customs &
+                Automated Tariff Classification</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Output Display -->
+          <div class="lg:col-span-7 bg-[#1b202c] rounded-2xl p-6 sm:p-8 border border-white/10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="p-4 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-xs text-slate-400 block mb-1">Standard Market Rate</span>
+                <span class="text-2xl font-bold text-slate-300 font-mono" id="sim-standard">₹1,06,71,750 / mo</span>
+                <span class="text-[10px] text-rose-400 block mt-1">+ ₹15,39,200 brokerage fees</span>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-lime/10 border border-brand-lime/30">
+                <span class="text-xs text-brand-lime block mb-1 font-semibold">Vertix AI Landed Cost</span>
+                <span class="text-2xl font-bold text-brand-lime font-mono" id="sim-vertix">₹72,56,790 / mo</span>
+                <span class="text-[10px] text-emerald-400 block mt-1">✓ Includes all port THC & fuel BAF</span>
+              </div>
+            </div>
+
+            <div
+              class="p-5 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Projected Annual
+                  Savings</span>
+                <div class="text-3xl font-heading font-bold text-white mt-1" id="sim-savings">
+                  ₹40,97,000 <span class="text-xs text-brand-lime font-normal">(-32% saved)</span>
+                </div>
+              </div>
+              <button onclick="openQuoteModal()"
+                class="px-6 py-3 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-xs rounded-xl shadow-glow-lime transition-all">
+                Lock This Rate For 72h
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 7. GLOBAL COVERAGE MAP & NETWORK HUBS -->
+  <!-- ========================================================================= -->
+  <section class="py-24 bg-[#0d1017] border-t border-white/5" id="services">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="text-xs uppercase font-mono font-bold text-brand-lime">Tamil Nadu Port & Inland Logistics Grid</span>
+          <h2 class="text-3xl sm:text-4xl font-bold font-heading text-white mt-2">
+            Tamil Nadu Trade Corridors
+          </h2>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Normal
+            Port Queue</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Moderate
+            Delay (&lt; 24h)</span>
+        </div>
+      </div>
+
+      <!-- Hub Cards Grid (Tamil Nadu Corridors) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+        <div class="p-5 rounded-2xl bg-[#141720] border border-white/10 hover:border-brand-lime/30 transition-all cursor-pointer" onclick="pickPort('source', 'Chennai Port (INMAA)')">
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-xs font-mono font-bold text-brand-lime">INMAA</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400">Optimal 0.2d Gate</span>
+          </div>
+          <h4 class="text-base font-bold text-white">Chennai Port (CITPL)</h4>
+          <p class="text-xs text-slate-400 mt-1">Direct expressway drayage & coastal feeder vessels to Tuticorin.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#141720] border border-white/10 hover:border-brand-lime/30 transition-all cursor-pointer" onclick="pickPort('target', 'VOC Port Tuticorin (INTUT)')">
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-xs font-mono font-bold text-brand-lime">INTUT</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400">Normal 0.4d Turnaround</span>
+          </div>
+          <h4 class="text-base font-bold text-white">V.O.C. Port Tuticorin</h4>
+          <p class="text-xs text-slate-400 mt-1">South India's premier container hub connecting Madurai & Tirunelveli.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#141720] border border-white/10 hover:border-brand-lime/30 transition-all cursor-pointer" onclick="pickPort('source', 'Coimbatore Inland Hub (INCJB)')">
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-xs font-mono font-bold text-brand-lime">INCJB</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400">Fast Rail ICD</span>
+          </div>
+          <h4 class="text-base font-bold text-white">Coimbatore ICD Hub</h4>
+          <p class="text-xs text-slate-400 mt-1">Dedicated intermodal container train routes direct to Chennai & Cochin.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#141720] border border-white/10 hover:border-brand-lime/30 transition-all cursor-pointer" onclick="pickPort('target', 'Ennore Port (INKAT)')">
+          <div class="flex justify-between items-start mb-3">
+            <span class="text-xs font-mono font-bold text-brand-lime">INKAT</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400">Automated Berth</span>
+          </div>
+          <h4 class="text-base font-bold text-white">Kamarajar Port Ennore</h4>
+          <p class="text-xs text-slate-400 mt-1">Specialized industrial automotive & energy logistics corridor.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 8. COMPANY & REVIEWS AUDIT (MATCHING SCREENSHOT'S 146,824 REVIEWS) -->
+  <!-- ========================================================================= -->
+  <section class="py-24 bg-[#0a0d14] border-t border-white/5" id="company">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div>
+          <div class="flex items-center gap-2 text-amber-400 text-sm mb-2">
+            <span>★★★★★</span>
+            <span class="text-white font-bold font-mono">4.87 / 5.0</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold font-heading text-white">
+            146,824 Shippers Can't Be Wrong
+          </h2>
+        </div>
+        <button onclick="openReviewsModal()"
+          class="text-xs font-semibold text-brand-lime hover:underline uppercase tracking-wider">
+          View All Audited Case Studies ↗
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-[#141720] border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 italic">
+            "Vertix reduced our container freight transit time from Coimbatore to Chennai Port from 36 hours to 10 hours flat.
+            Their intra-state corridor rate matching saved our company ₹31,50,000 during the festive shipping peak alone."
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/10 pt-4">
+            <div
+              class="w-9 h-9 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center border border-white/10">
+              EA
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Erik Andersson</p>
+              <p class="text-[11px] text-slate-400">Logistics Director, Nordic Retail Group</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#141720] border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 italic">
+            "The live telemetry and automated customs clearance removed 90% of our manual email chain headaches. Dock
+            teams know the exact hour containers arrive, saving thousands in demurrage."
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/10 pt-4">
+            <div
+              class="w-9 h-9 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center border border-white/10">
+              JL
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Jessica Lin</p>
+              <p class="text-[11px] text-slate-400">Global Supply Chain VP, OmniTech Electronics</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#141720] border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-6 italic">
+            "Complete transparency. The rate displayed in the booking bar was the exact amount billed on our monthly
+            statement. Zero bogus fuel surcharges, zero unexpected port detention."
+          </p>
+          <div class="flex items-center gap-3 border-t border-white/10 pt-4">
+            <div
+              class="w-9 h-9 rounded-full bg-slate-800 text-white font-bold text-xs flex items-center justify-center border border-white/10">
+              RS
+            </div>
+            <div>
+              <p class="text-xs font-bold text-white">Rahul Sharma</p>
+              <p class="text-[11px] text-slate-400">Managing Partner, Indo-Gulf Petrochemical</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ========================================================================= -->
+  <!-- 9. FOOTER -->
+  <!-- ========================================================================= -->
+  <footer class="bg-[#07090f] border-t border-white/10 py-16 text-slate-400 text-xs">
+    <div class="max-w-[1320px] mx-auto px-6">
+
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0L14.3 9.7L24 12L14.3 14.3L12 24L9.7 14.3L0 12L9.7 9.7L12 0Z" />
+            </svg>
+            <span class="font-heading font-bold text-white text-base tracking-wider uppercase">
+              Vertix Global Logistics<span class="text-brand-lime">.</span>
+            </span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm mb-6">
+            Simplifying global trade with cost-effective transport solutions, ensuring reliability, speed, and
+            efficiency across ocean, air, and land.
+          </p>
+          <div class="flex items-center gap-2 text-[10px] text-slate-400 font-mono">
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/10">FMC #02941</span>
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/10">IATA Cargo Agent</span>
+            <span class="px-2 py-1 rounded bg-white/5 border border-white/10">AEO Certified</span>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold uppercase tracking-wider text-[11px] mb-4">Navigation</h5>
+          <ul class="space-y-2">
+            <li><a href="#pricing" class="hover:text-white transition-colors">Pricing & Spot Rates</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Services & Modes</a></li>
+            <li><a href="#tools" class="hover:text-white transition-colors">Tools & Simulator</a></li>
+            <li><a href="#company" class="hover:text-white transition-colors">Company & Trust</a></li>
+            <li><a href="#radar" class="hover:text-white transition-colors">AIS Satellite Tracker</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold uppercase tracking-wider text-[11px] mb-4">Transport Modes</h5>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-white transition-colors">Ocean FCL & LCL (850+ Ports)</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Air Express Priority Charter</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Intermodal Drayage (31,081 Trucks)</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Rail Haulage (5,053 Corridors)</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Local Delivery (215,076 Vans)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-white font-bold uppercase tracking-wider text-[11px] mb-4">Shipper Portal</h5>
+          <ul class="space-y-2">
+            <li><a href="#auth-gate" onclick="switchAuthMode('login'); return false;"
+                class="hover:text-white transition-colors flex items-center gap-1.5"><span
+                  class="text-brand-lime">🤖</span> Explore Demo</a></li>
+            <li><a href="#auth-gate" onclick="switchAuthMode('login'); return false;"
+                class="hover:text-white transition-colors">Carrier Partner Onboarding</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Incoterms 2020 Matrix</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Developer API Docs</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Cargo Insurance Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <p>© 2026 Vertix Global Freight Technologies. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-slate-300">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-300">Terms of Carriage</a>
+          <a href="#" class="hover:text-slate-300">Security Audit</a>
+          <a href="#" class="hover:text-slate-300">System Status: 100% Operational</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ========================================================================= -->
+  <!-- 10. INTERACTIVE MODALS -->
+  <!-- ========================================================================= -->
+
+  <!-- Modal 1: Request Quote Wizard -->
+  <div id="modal-quote"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#141720] border border-white/10 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeQuoteModal()"
+        class="absolute top-5 right-5 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">✕</button>
+
+      <span class="text-[10px] font-mono font-bold uppercase tracking-widest text-brand-lime">Instant Spot
+        Quotation</span>
+      <h3 class="text-2xl font-bold font-heading text-white mt-1 mb-4">Request Freight Quote</h3>
+
+      <div
+        class="p-3.5 rounded-xl bg-white/[0.04] border border-white/5 mb-5 flex items-center justify-between text-xs">
+        <div>
+          <span class="text-[10px] text-slate-400 block font-mono">SELECTED ROUTE</span>
+          <span class="font-bold text-white" id="modal-route-display">Chennai Port (INMAA) ➔ VOC Port Tuticorin (INTUT)</span>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] text-slate-400 block font-mono">EST. SPOT RATE</span>
+          <span class="text-sm font-bold text-brand-lime font-mono" id="modal-price-display">Calculating…</span>
+          <span class="block text-[10px] text-slate-500 mt-1" id="modal-distance-display">Estimated distance —</span>
+        </div>
+      </div>
+
+      <div class="space-y-3.5 text-xs">
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1">Company / Organization</label>
+          <input type="text" id="quote-company" name="company" autocomplete="organization" required placeholder="e.g. Apex Global Trade Ltd"
+            class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 font-semibold mb-1">Contact Email</label>
+            <input type="email" id="quote-email" name="email" autocomplete="email" required placeholder="trade@company.com"
+              class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime">
+          </div>
+          <div>
+            <label class="block text-slate-400 font-semibold mb-1">Phone / WhatsApp</label>
+            <input type="tel" id="quote-phone" name="phone" autocomplete="tel" required placeholder="+91 98765 43210"
+              class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime">
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1">Cargo Details / Commodity</label>
+          <input type="text" id="quote-cargo" name="cargo_details" required placeholder="e.g. Electronics, auto parts, textile, non-hazardous"
+            class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime">
+        </div>
+        <div class="flex items-center gap-2 pt-1 text-slate-300">
+          <input type="checkbox" id="insurance" checked class="rounded accent-brand-lime">
+          <label for="insurance" class="text-[11px]">Include All-Risk Marine Cargo Insurance (ICC A)</label>
+        </div>
+      </div>
+
+      <p id="quote-submit-message" class="hidden mt-4 text-xs rounded-xl px-3 py-2" aria-live="polite"></p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button onclick="closeQuoteModal()"
+          class="px-4 py-2 text-slate-400 hover:text-white text-xs font-semibold">Cancel</button>
+        <button id="quote-submit-button" type="button" onclick="submitQuote()"
+          class="px-6 py-2.5 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-xs rounded-xl shadow-glow-lime transition-all">
+          Send Freight Quote Request
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 2: Cargo Specifications Editor -->
+  <div id="modal-spec"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#141720] border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closeCargoSpecModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-xl font-bold font-heading text-white mb-4">Edit Cargo Spec</h3>
+
+      <div class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1">Weight (kg)</label>
+          <input type="number" id="input-weight" value="100"
+            class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime font-mono">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1">Volume (m³ / CBM)</label>
+          <input type="number" step="0.1" id="input-vol" value="0.5"
+            class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none focus:border-brand-lime font-mono">
+        </div>
+        <div>
+          <label class="block text-slate-400 font-semibold mb-1">Container Mode</label>
+          <select id="input-container-mode"
+            class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-2.5 text-white focus:outline-none">
+            <option value="LCL Consolidation">LCL (Less than Container Load)</option>
+            <option value="20' Standard Dry">20' Standard Dry Box (FCL)</option>
+            <option value="40' High Cube">40' High Cube Container (FCL)</option>
+            <option value="40' Reefer Temperature-Controlled">40' Reefer (Cold Chain)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button onclick="saveCargoSpecs()"
+          class="w-full py-2.5 bg-brand-lime text-slate-950 font-bold text-xs rounded-xl shadow-glow-lime">
+          Save Cargo Parameters
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 3: Reviews & Audit Proof Modal -->
+  <div id="modal-reviews"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div
+      class="bg-[#141720] border border-white/10 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeReviewsModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">✕</button>
+
+      <div class="flex items-center gap-2 mb-2 text-amber-400 text-lg">
+        <span>★★★★★</span>
+        <span class="text-xl font-bold text-white font-mono">4.87 / 5.0</span>
+      </div>
+      <p class="text-xs text-slate-400 mb-6">Based on 146,824 verified commercial shipper and carrier reviews worldwide.
+      </p>
+
+      <div class="grid grid-cols-3 gap-3 mb-6 text-center">
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <span class="text-xl font-bold text-white">99.4%</span>
+          <span class="text-[10px] text-slate-400 block">On-Time Delivery</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <span class="text-xl font-bold text-brand-lime">0.02%</span>
+          <span class="text-[10px] text-slate-400 block">Claims Ratio</span>
+        </div>
+        <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+          <span class="text-xl font-bold text-white">4.9/5</span>
+          <span class="text-[10px] text-slate-400 block">Customs Speed</span>
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+          <div class="flex justify-between text-amber-400 mb-1">
+            <span>★★★★★</span>
+            <span class="text-[10px] text-slate-400 font-mono">2 days ago</span>
+          </div>
+          <p class="text-slate-300">"Booking 12x 40' containers during peak holiday season was painless. The quote on
+            the homepage dock was 100% adhered to."</p>
+          <span class="text-[11px] text-slate-400 mt-2 block font-semibold">— Global Solar Hardware Inc</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/[0.02] border border-white/5">
+          <div class="flex justify-between text-amber-400 mb-1">
+            <span>★★★★★</span>
+            <span class="text-[10px] text-slate-400 font-mono">5 days ago</span>
+          </div>
+          <p class="text-slate-300">"The satellite AIS tracking gave our warehouse team exact berth time in Rotterdam.
+            Saved us thousands in driver waiting charges."</p>
+          <span class="text-[11px] text-slate-400 mt-2 block font-semibold">— Atlas Chemical Transport</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 4: Date Picker Modal -->
+  <div id="modal-date"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#141720] border border-white/10 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative text-center">
+      <button onclick="closeDateModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">✕</button>
+      <h3 class="text-lg font-bold font-heading text-white mb-4">Select Departure Date</h3>
+      <input type="date" id="date-picker-input" value="2025-07-07"
+        class="w-full bg-[#1b202c] border border-white/10 rounded-xl p-3 text-white focus:outline-none focus:border-brand-lime [color-scheme:dark] mb-4">
+      <button onclick="saveDepartureDate()"
+        class="w-full py-2.5 bg-brand-lime text-slate-950 font-bold text-xs rounded-xl shadow-glow-lime">
+        Confirm Departure
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Modal 5: Join Us Modal -->
+  <div id="modal-join"
+    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="bg-[#141720] border border-white/10 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeJoinModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white">✕</button>
+      <div class="text-center mb-6">
+        <div
+          class="w-10 h-10 rounded-2xl bg-brand-lime text-slate-950 flex items-center justify-center mx-auto mb-3 shadow-glow-lime">
+          <svg class="w-5 h-5 text-slate-950" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.3 9.7L24 12L14.3 14.3L12 24L9.7 14.3L0 12L9.7 9.7L12 0Z" />
+          </svg>
+        </div>
+        <h3 class="text-2xl font-bold font-heading text-white">Vertix UI demo</h3>
+        <p class="text-slate-400 text-xs mt-1">Account sign-in and registration are disabled in this preview.</p>
+      </div>
+
+      <div class="space-y-3.5 text-xs">
+        <p class="text-slate-400">No personal information or credentials are requested by this demo.</p>
+        <button type="button" onclick="closeJoinModal(); enterApplication();"
+          class="w-full py-3 bg-brand-lime hover:bg-brand-lime-hover text-slate-950 font-bold text-xs rounded-xl shadow-glow-lime transition-all mt-2">
+          Explore demo dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Floating Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-6 right-6 z-50 transform translate-y-32 opacity-0 transition-all duration-300 max-w-sm w-full p-4 rounded-2xl bg-[#141720] border border-brand-lime/40 shadow-2xl backdrop-blur-xl flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div
+        class="w-8 h-8 rounded-xl bg-brand-lime/20 text-brand-lime flex items-center justify-center font-bold text-xs">
+        ✓
+      </div>
+      <div>
+        <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold" id="toast-title">Route Selected</p>
+        <p class="text-xs font-bold text-white truncate max-w-[200px]" id="toast-desc">Shanghai ➔ London</p>
+      </div>
+    </div>
+    <button onclick="openQuoteModal()"
+      class="px-3 py-1.5 bg-brand-lime text-slate-950 font-bold text-xs rounded-lg hover:scale-105 transition-all">
+      Book
+    </button>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT CONTROLLERS -->
+  <!-- ========================================================================= -->
+  <script>
+    // Navbar Blur on Scroll
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 40) {
+        nav.classList.add('bg-[#0a0d14]/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-4');
+        nav.classList.remove('py-6');
+      } else {
+        nav.classList.remove('bg-[#0a0d14]/90', 'backdrop-blur-md', 'border-b', 'border-white/10', 'py-4');
+        nav.classList.add('py-6');
+      }
+    });
+
+    // Dropdown toggles
+    function togglePortDropdown(type) {
+      const drop = document.getElementById(`drop-${type}`);
+      const other = document.getElementById(`drop-${type === 'source' ? 'target' : 'source'}`);
+      if (other) other.classList.add('hidden');
+      drop.classList.toggle('hidden');
+    }
+
+    function pickPort(type, text) {
+      document.getElementById(`val-${type}`).value = text;
+      document.getElementById(`drop-${type}`).classList.add('hidden');
+      triggerQuickQuote();
+    }
+
+    // Close dropdowns on outside click
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#val-source') && !e.target.closest('#drop-source')) {
+        const d = document.getElementById('drop-source');
+        if (d) d.classList.add('hidden');
+      }
+      if (!e.target.closest('#val-target') && !e.target.closest('#drop-target')) {
+        const d = document.getElementById('drop-target');
+        if (d) d.classList.add('hidden');
+      }
+    });
+
+    // Indicative freight pricing: estimated route km and chargeable cargo weight.
+    // The road-distance estimates use city coordinates with a road-network factor.
+    let selectedTransportMode = 'trucks';
+    const freightQuoteApi = window.VERTIX_QUOTE_API_URL || '/api/freight-quote';
+    const freightQuoteWebhookUrl = window.VERTIX_QUOTE_WEBHOOK_URL || 'https://api.agents.snsihub.ai/webhook/2d68dfe2-0042-428b-8da3-6bf2032e1685';
+    const freightHubs = {
+      chennai: [13.0827, 80.2707],
+      tuticorin: [8.7642, 78.1348],
+      coimbatore: [11.0168, 76.9558],
+      ennore: [13.2146, 80.3213],
+      madurai: [9.9252, 78.1198],
+      hosur: [12.7409, 77.8253],
+      salem: [11.6643, 78.1460],
+      trichy: [10.7905, 78.7047]
+    };
+    const freightModes = {
+      local: { label: 'Local delivery', perKm: 7.5, perKgKm: 0.035, handling: 180, distanceFactor: 1.2 },
+      trucks: { label: 'Truck freight', perKm: 10.5, perKgKm: 0.045, handling: 250, distanceFactor: 1.22 },
+      trains: { label: 'Rail freight', perKm: 5.5, perKgKm: 0.018, handling: 250, distanceFactor: 1.1 },
+      airplanes: { label: 'Air freight', perKm: 22, perKgKm: 0.095, handling: 500, distanceFactor: 1.05 }
+    };
+
+    function hubFor(value) {
+      const text = String(value || '').toLowerCase();
+      if (text.includes('chennai') || text.includes('maas')) return freightHubs.chennai;
+      if (text.includes('tuticorin') || text.includes('thoothukudi') || text.includes('voc')) return freightHubs.tuticorin;
+      if (text.includes('coimbatore') || text.includes('incjb')) return freightHubs.coimbatore;
+      if (text.includes('ennore') || text.includes('kamarajar') || text.includes('inkat')) return freightHubs.ennore;
+      if (text.includes('madurai') || text.includes('inixm')) return freightHubs.madurai;
+      if (text.includes('hosur') || text.includes('inhsu')) return freightHubs.hosur;
+      if (text.includes('salem') || text.includes('ins xv') || text.includes('ins xv')) return freightHubs.salem;
+      if (text.includes('trichy') || text.includes('tiruchirappalli') || text.includes('intrz')) return freightHubs.trichy;
+      return null;
+    }
+
+    function estimateRouteDistanceKm(source, target, mode = selectedTransportMode) {
+      const from = hubFor(source);
+      const to = hubFor(target);
+      if (!from || !to) return 500; // Clearly marked planning estimate for unsupported locations.
+      const rad = value => value * Math.PI / 180;
+      const dLat = rad(to[0] - from[0]);
+      const dLon = rad(to[1] - from[1]);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(from[0])) * Math.cos(rad(to[0])) * Math.sin(dLon / 2) ** 2;
+      const straightLineKm = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      const factor = (freightModes[mode] || freightModes.trucks).distanceFactor;
+      return Math.max(5, Math.round(straightLineKm * factor));
+    }
+
+    function getCargoWeightKg() {
+      const weight = Number(document.getElementById('input-weight')?.value) || 0;
+      const volume = Number(document.getElementById('input-vol')?.value) || 0;
+      // Volumetric conversion for transport estimates: 1 m³ = 167 kg.
+      return Math.max(weight, volume * 167);
+    }
+
+    function estimateFreightRate(source, target, mode = selectedTransportMode) {
+      const config = freightModes[mode] || freightModes.trucks;
+      const distanceKm = estimateRouteDistanceKm(source, target, mode);
+      const chargeableWeightKg = getCargoWeightKg();
+      const rawRate = config.handling + distanceKm * (config.perKm + chargeableWeightKg * config.perKgKm);
+      return {
+        distanceKm,
+        chargeableWeightKg: Math.ceil(chargeableWeightKg),
+        rateInr: Math.max(config.handling, Math.round(rawRate / 50) * 50),
+        modeLabel: config.label
+      };
+    }
+
+    function formatInr(value) {
+      return `₹${Math.round(value).toLocaleString('en-IN')}`;
+    }
+
+    function updateCurrentQuote() {
+      const source = document.getElementById('val-source').value;
+      const target = document.getElementById('val-target').value;
+      const estimate = estimateFreightRate(source, target);
+      document.getElementById('modal-route-display').textContent = `${source} ➔ ${target}`;
+      document.getElementById('modal-price-display').textContent = formatInr(estimate.rateInr);
+      document.getElementById('modal-distance-display').textContent = `Approx. ${estimate.distanceKm.toLocaleString('en-IN')} km · ${estimate.chargeableWeightKg.toLocaleString('en-IN')} kg chargeable · ${estimate.modeLabel}`;
+      return estimate;
+    }
+
+    function updateTradeLaneRates() {
+      const lanes = [
+        ['Chennai Port (INMAA)', 'VOC Port Tuticorin (INTUT)'],
+        ['Coimbatore Inland Hub (INCJB)', 'Chennai Port (INMAA)'],
+        ['Madurai Terminal (INIXM)', 'VOC Port Tuticorin (INTUT)'],
+        ['Salem Steel Corridor (INSXV)', 'Ennore Port (INKAT)'],
+        ['Tiruchirappalli ICD (INTRZ)', 'Chennai Port (INMAA)']
+      ];
+      lanes.forEach(([source, target], index) => {
+        const price = document.getElementById(`lane-price-${index + 1}`);
+        if (price) price.textContent = formatInr(estimateFreightRate(source, target).rateInr);
+      });
+      updateCurrentQuote();
+    }
+
+    // Apply a live route and use the same distance/weight calculation shown in the quote modal.
+    function applyTradeLane(src, tgt, type) {
+      document.getElementById('val-source').value = src;
+      document.getElementById('val-target').value = tgt;
+      const estimate = updateCurrentQuote();
+      showToast(`Selected ${type}`, `${src.split('(')[0]} ➔ ${tgt.split('(')[0]} (${formatInr(estimate.rateInr)})`);
+    }
+
+    // Recalculate the live quote from the currently selected route, date, cargo weight and mode.
+    function triggerQuickQuote() {
+      const src = document.getElementById('val-source').value;
+      const tgt = document.getElementById('val-target').value;
+      const date = document.getElementById('val-date').value;
+      const estimate = updateCurrentQuote();
+      updateTradeLaneRates();
+      showToast('Rate recalculated', `${src.split('(')[0]} ➔ ${tgt.split('(')[0]} · ${formatInr(estimate.rateInr)} · ${date}`);
+    }
+
+    // Filter Transport Mode Buttons
+    function filterTransportMode(mode) {
+      const modes = ['trucks', 'local', 'trains', 'airplanes'];
+      modes.forEach(m => {
+        const el = document.getElementById(`mode-btn-${m}`);
+        if (m === mode) {
+          el.classList.add('ring-2', 'ring-brand-lime', 'bg-white/10');
+        } else {
+          el.classList.remove('ring-2', 'ring-brand-lime', 'bg-white/10');
+        }
+      });
+      selectedTransportMode = mode;
+      updateTradeLaneRates();
+      const estimate = updateCurrentQuote();
+      showToast('Transport mode updated', `${freightModes[mode].label}: ${formatInr(estimate.rateInr)} estimate`);
+    }
+
+    // Dynamic Volume Simulator Slider
+    function updateVolumeSimulation(val) {
+      const teu = parseInt(val);
+      document.getElementById('slider-label').textContent = `${teu} Containers (TEU)`;
+      const standardCost = teu * 237150; // ~$2850 × 83.2 INR/USD
+      const vertixCost = Math.round(standardCost * 0.68); // 32% savings
+      const annualSaved = (standardCost - vertixCost) * 12;
+
+      document.getElementById('sim-standard').textContent = `₹${standardCost.toLocaleString('en-IN')} / mo`;
+      document.getElementById('sim-vertix').textContent = `₹${vertixCost.toLocaleString('en-IN')} / mo`;
+      document.getElementById('sim-savings').innerHTML = `₹${annualSaved.toLocaleString('en-IN')} <span class="text-xs text-brand-lime font-normal">(-32% saved)</span>`;
+    }
+
+    // Tracking Simulator
+    function runTrackingSearch() {
+      const code = document.getElementById('track-query').value.trim() || 'TN-MAA-98214';
+      document.getElementById('display-shipment-id').textContent = `${code.toUpperCase()} — Live AIS Signal Verified`;
+      showToast('AIS Telemetry Locked', `Signal synchronized for ${code.toUpperCase()}`);
+    }
+    function setTrackCode(code) {
+      document.getElementById('track-query').value = code;
+      runTrackingSearch();
+    }
+
+    // Toast Messenger
+    function showToast(title, desc) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-desc').textContent = desc;
+      t.classList.remove('translate-y-32', 'opacity-0');
+      t.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        t.classList.add('translate-y-32', 'opacity-0');
+        t.classList.remove('translate-y-0', 'opacity-100');
+      }, 4000);
+    }
+
+    // Modal controllers
+    function openQuoteModal() {
+      document.getElementById('modal-quote').classList.remove('hidden');
+      document.getElementById('quote-submit-message').classList.add('hidden');
+      updateCurrentQuote();
+    }
+    function closeQuoteModal() {
+      document.getElementById('modal-quote').classList.add('hidden');
+    }
+    async function submitQuote() {
+      const company = document.getElementById('quote-company').value.trim();
+      const email = document.getElementById('quote-email').value.trim();
+      const phone = document.getElementById('quote-phone').value.trim();
+      const cargoDetails = document.getElementById('quote-cargo').value.trim();
+      const message = document.getElementById('quote-submit-message');
+      const button = document.getElementById('quote-submit-button');
+      const setQuoteMessage = (text, success) => {
+        message.textContent = text;
+        message.className = `mt-4 text-xs rounded-xl px-3 py-2 ${success ? 'bg-brand-lime/10 text-brand-lime border border-brand-lime/20' : 'bg-red-400/10 text-red-300 border border-red-400/20'}`;
+      };
+
+      if (!company || !email || !email.includes('@') || !phone || !cargoDetails) {
+        setQuoteMessage('Please enter your company, valid email, phone number, and cargo details.', false);
+        return;
+      }
+
+      const source = document.getElementById('val-source').value.trim();
+      const destination = document.getElementById('val-target').value.trim();
+      if (!source || !destination || /^(source|target)$/i.test(source) || /^(source|target)$/i.test(destination)) {
+        setQuoteMessage('Please select both an origin and a destination from the route pickers before sending the quote.', false);
+        return;
+      }
+      const route = `${source} → ${destination}`;
+      const estimate = updateCurrentQuote();
+      const payload = {
+        form_type: 'freight_quote_request',
+        company,
+        email,
+        phone,
+        cargo_details: cargoDetails,
+        insurance: document.getElementById('insurance').checked,
+        route,
+        source,
+        destination,
+        departure_date: document.getElementById('val-date').value,
+        transport_mode: selectedTransportMode,
+        transport_mode_label: estimate.modeLabel,
+        weight_kg: Number(document.getElementById('input-weight').value) || 0,
+        volume_cbm: Number(document.getElementById('input-vol').value) || 0,
+        chargeable_weight_kg: estimate.chargeableWeightKg,
+        container_mode: document.getElementById('input-container-mode').value,
+        estimated_distance_km: estimate.distanceKm,
+        estimated_rate_inr: estimate.rateInr,
+        pricing_basis: 'distance_and_chargeable_weight_estimate',
+        submitted_at: new Date().toISOString()
+      };
+
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Sending request…';
+      try {
+        const requestOptions = {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        };
+        let submissionRoute = 'backend';
+        let response;
+        try {
+          response = await fetch(freightQuoteApi, requestOptions);
+          // Static hosting commonly returns 404/405 because it has no Node API route.
+          if (response.status === 404 || response.status === 405) {
+            submissionRoute = 'direct webhook fallback';
+            response = await fetch(freightQuoteWebhookUrl, requestOptions);
+          }
+        } catch (backendError) {
+          // When opened as a local HTML file or hosted without the Node service,
+          // send the same JSON directly to the supplied CORS-enabled webhook.
+          if (!(backendError instanceof TypeError) && !freightQuoteApi.startsWith('/')) throw backendError;
+          submissionRoute = 'direct webhook fallback';
+          response = await fetch(freightQuoteWebhookUrl, requestOptions);
+        }
+
+        const responseText = await response.text();
+        let result = null;
+        try { result = responseText ? JSON.parse(responseText) : null; } catch (_) { /* Plain-text/no-body webhook responses are valid. */ }
+        if (!response.ok) throw new Error(`${submissionRoute === 'backend' ? 'Quote backend' : 'Quote webhook'} returned HTTP ${response.status}.`);
+        if (result && result.success === false) throw new Error(result.message || 'The quote request was rejected.');
+        if (submissionRoute === 'backend' && (!result || result.success !== true)) {
+          throw new Error('The quote backend did not confirm forwarding.');
+        }
+        const routeNote = submissionRoute === 'backend' ? 'via backend' : 'via direct webhook fallback';
+        setQuoteMessage(`Quote request sent ${routeNote}. Estimated transport rate: ${formatInr(estimate.rateInr)} for approximately ${estimate.distanceKm} km.`, true);
+        showToast('Quote request sent', `${company} · ${formatInr(estimate.rateInr)} estimate`);
+      } catch (error) {
+        console.error('Freight quote backend error:', error);
+        const detail = error instanceof TypeError
+          ? 'Could not reach the backend or webhook. Check network access and webhook CORS settings.'
+          : (error.message || 'Please try again.');
+        setQuoteMessage(`Unable to send quote request. ${detail}`, false);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    }
+
+    function openCargoSpecModal() {
+      document.getElementById('modal-spec').classList.remove('hidden');
+    }
+    function closeCargoSpecModal() {
+      document.getElementById('modal-spec').classList.add('hidden');
+    }
+    function saveCargoSpecs() {
+      const w = Number(document.getElementById('input-weight').value);
+      const v = Number(document.getElementById('input-vol').value);
+      if (!Number.isFinite(w) || w <= 0 || !Number.isFinite(v) || v < 0) {
+        showToast('Check cargo specs', 'Weight must be above 0 kg and volume cannot be negative.');
+        return;
+      }
+      document.getElementById('val-spec').textContent = `${w}kg/${v}m³`;
+      updateTradeLaneRates();
+      closeCargoSpecModal();
+      showToast('Specs saved', `Updated rates for ${w}kg / ${v}m³ cargo`);
+    }
+
+    function openDateModal() {
+      document.getElementById('modal-date').classList.remove('hidden');
+    }
+    function closeDateModal() {
+      document.getElementById('modal-date').classList.add('hidden');
+    }
+    function saveDepartureDate() {
+      const raw = document.getElementById('date-picker-input').value;
+      if (raw) {
+        const d = new Date(raw);
+        const options = { year: 'numeric', month: 'long', day: '2-digit' };
+        document.getElementById('val-date').value = d.toLocaleDateString('en-US', options);
+      }
+      closeDateModal();
+      showToast('Departure Updated', document.getElementById('val-date').value);
+    }
+
+    function openReviewsModal() {
+      document.getElementById('modal-reviews').classList.remove('hidden');
+    }
+    function closeReviewsModal() {
+      document.getElementById('modal-reviews').classList.add('hidden');
+    }
+
+    function openJoinModal() {
+      document.getElementById('modal-join').classList.remove('hidden');
+    }
+    function closeJoinModal() {
+      document.getElementById('modal-join').classList.add('hidden');
+    }
+
+    // Demo navigation only; no account credentials are collected or stored.
+    function switchAuthMode(mode) {
+      const login = mode === 'login';
+      document.getElementById('auth-login-panel').classList.toggle('hidden', !login);
+      document.getElementById('auth-signup-panel').classList.toggle('hidden', login);
+      document.getElementById('auth-tab-login').classList.toggle('bg-white/10', login);
+      document.getElementById('auth-tab-login').classList.toggle('text-white', login);
+      document.getElementById('auth-tab-login').classList.toggle('text-slate-400', !login);
+      document.getElementById('auth-tab-signup').classList.toggle('bg-white/10', !login);
+      document.getElementById('auth-tab-signup').classList.toggle('text-white', !login);
+      document.getElementById('auth-tab-signup').classList.toggle('text-slate-400', login);
+    }
+
+    function enterApplication() {
+      localStorage.setItem('vertixDemo', 'true');
+      document.getElementById('auth-gate').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      const slot = document.getElementById('auth-header-btn-slot');
+      if (slot) {
+        slot.innerHTML = `<div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-lime/10 border border-brand-lime/30 text-xs font-semibold text-brand-lime">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-lime animate-pulse"></span>Demo
+          </span>
+          <button onclick="signOut()" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/30 text-xs font-semibold transition-all shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+            <span id="header-logout-text">Log Out</span>
+          </button>
+        </div>`;
+      }
+      const navLogout = document.getElementById('nav-logout-btn');
+      if (navLogout) { navLogout.classList.remove('hidden'); navLogout.classList.add('flex'); }
+      const navSignin = document.getElementById('nav-signin-btn');
+      if (navSignin) { navSignin.classList.add('hidden'); }
+      showToast('Demo session active', 'You are viewing the public UI demo.');
+    }
+
+    function signOut() {
+      localStorage.removeItem('vertixDemo');
+      const slot = document.getElementById('auth-header-btn-slot');
+      if (slot) {
+        slot.innerHTML = `<a href="#auth-gate" onclick="switchAuthMode('login'); return false;"
+            class="px-5 py-1.5 text-xs font-medium text-slate-300 border border-white/20 rounded-full hover:border-white/60 hover:text-white hover:bg-white/5 active:scale-95 transition-all inline-block">
+            Join us
+          </a>`;
+      }
+      const navLogout = document.getElementById('nav-logout-btn');
+      if (navLogout) { navLogout.classList.add('hidden'); navLogout.classList.remove('flex'); }
+      const navSignin = document.getElementById('nav-signin-btn');
+      if (navSignin) { navSignin.classList.remove('hidden'); }
+      document.getElementById('auth-gate').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      switchAuthMode('login');
+      showToast('Logged Out', 'You have been safely signed out.');
+    }
+
+    // Keep the demo gate visible unless the visitor has started a demo session.
+    window.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('overflow-hidden');
+      if (localStorage.getItem('vertixDemo') === 'true') enterApplication();
+      updateVolumeSimulation(45);
+      updateTradeLaneRates();
+    });
+
+    // =====================================================================
+    // LANGUAGE TOGGLE: English → Tamil → Hindi (cycles through 3 languages)
+    // =====================================================================
+    const i18n = {
+      en: {
+        'site-title': 'Vertix Global Logistics — Minimize Costs. Transport Goods.',
+        'nav-pricing': 'Pricing',
+        'nav-services': 'Services',
+        'nav-tools': 'Tools',
+        'nav-company': 'Company',
+        'nav-signin': 'Demo',
+        'nav-logout': 'Log Out',
+        'hero-h1': 'Minimize costs.<br>Transport goods',
+        'hero-sub': 'Simplifying global trade with cost-effective transport solutions, ensuring reliability, speed, and efficiency.',
+        'hero-cta': 'Request quote',
+        'pricing-h2': 'Transparent Landed Cost.<br>Zero Hidden Demurrage.',
+        'pricing-sub': 'Legacy forwarders markup ocean and air rates by 30%. Vertix gives direct carrier contract access with guaranteed space allocation.',
+        'plan1-cta': 'Get Spot Quote',
+        'plan2-cta': 'Request Enterprise Terms',
+        'plan3-cta': 'Join as Carrier',
+        'tracker-h2': 'Live Container &amp; Vessel Tracker',
+        'tracker-btn': 'Track Cargo Telemetry',
+        'review-h2': "146,824 Shippers Can't Be Wrong",
+        'footer-desc': 'Simplifying global trade with cost-effective transport solutions, ensuring reliability, speed, and efficiency across ocean, air, and land.',
+        'join-us': 'Join us',
+        'lang-btn': 'தமிழ்',
+        'lang-attr': 'en',
+        'lang-font': '',
+        'toast-title': 'Language Changed',
+        'toast-desc': 'Now showing in English',
+      },
+      ta: {
+        'site-title': 'வெர்டிக்ஸ் உலகளாவிய தளவாடங்கள் — செலவைக் குறைக்கவும். சரக்குகளை கொண்டு செல்லவும்.',
+        'nav-pricing': 'விலை நிர்ணயம்',
+        'nav-services': 'சேவைகள்',
+        'nav-tools': 'கருவிகள்',
+        'nav-company': 'நிறுவனம்',
+        'nav-signin': 'டெமோ',
+        'nav-logout': 'வெளியேறு',
+        'hero-h1': 'செலவைக் குறைக்கவும்.<br>சரக்குகளை கொண்டு செல்லவும்',
+        'hero-sub': 'நம்பகமான, வேகமான மற்றும் திறமையான போக்குவரத்து தீர்வுகள் மூலம் உலகளாவிய வணிகத்தை எளிதாக்குகிறோம்.',
+        'hero-cta': 'மேற்கோள் கோரவும்',
+        'pricing-h2': 'வெளிப்படையான இறங்கு செலவு.<br>மறைக்கப்பட்ட கட்டணம் இல்லை.',
+        'pricing-sub': 'பாரம்பரிய முகவர்கள் கடல் மற்றும் வான் வழி கட்டணங்களில் 30% கூடுதலாக வசூலிக்கின்றனர். வெர்டிக்ஸ் நேரடி ஓட்டுனர் ஒப்பந்த அணுகலை வழங்குகிறது.',
+        'plan1-cta': 'உடனடி மேற்கோள் பெறவும்',
+        'plan2-cta': 'நிறுவன நிபந்தனைகளை கோரவும்',
+        'plan3-cta': 'ஓட்டுனராக சேரவும்',
+        'tracker-h2': 'நேரடி கண்டெய்னர் மற்றும் கப்பல் கண்காணிப்பு',
+        'tracker-btn': 'சரக்கு டெலிமெட்ரியை கண்காணிக்கவும்',
+        'review-h2': '1,46,824 அனுப்புநர்கள் தவறாக இருக்க மாட்டார்கள்',
+        'footer-desc': 'நம்பகமான, வேகமான மற்றும் திறமையான கடல், வான் மற்றும் நிலப் போக்குவரத்து தீர்வுகள் மூலம் உலகளாவிய வணிகத்தை எளிதாக்குகிறோம்.',
+        'join-us': 'இணையுங்கள்',
+        'lang-btn': 'हिंदी',
+        'lang-attr': 'ta',
+        'lang-font': '"Noto Sans Tamil", sans-serif',
+        'toast-title': 'மொழி மாற்றப்பட்டது',
+        'toast-desc': 'தமிழில் காட்டப்படுகிறது',
+      },
+      hi: {
+        'site-title': 'वर्टिक्स ग्लोबल लॉजिस्टिक्स — लागत घटाएं। माल परिवहन करें।',
+        'nav-pricing': 'मूल्य निर्धारण',
+        'nav-services': 'सेवाएं',
+        'nav-tools': 'उपकरण',
+        'nav-company': 'कंपनी',
+        'nav-signin': 'डेमो',
+        'hero-h1': 'लागत कम करें।<br>माल परिवहन करें',
+        'hero-sub': 'किफ़ायती परिवहन समाधानों के साथ वैश्विक व्यापार को सरल बनाना, विश्वसनीयता, गति और दक्षता सुनिश्चित करना।',
+        'hero-cta': 'कोटेशन मांगें',
+        'pricing-h2': 'पारदर्शी लैंडेड लागत।<br>कोई छिपा डेमरेज नहीं।',
+        'pricing-sub': 'पुराने फॉरवर्डर समुद्री और हवाई दरों में 30% मार्कअप करते हैं। वर्टिक्स गारंटीड स्पेस आवंटन के साथ सीधा कैरियर अनुबंध एक्सेस देता है।',
+        'plan1-cta': 'स्पॉट कोटेशन लें',
+        'plan2-cta': 'एंटरप्राइज़ शर्तें मांगें',
+        'plan3-cta': 'कैरियर के रूप में जुड़ें',
+        'tracker-h2': 'लाइव कंटेनर और जहाज ट्रैकर',
+        'tracker-btn': 'कार्गो टेलीमेट्री ट्रैक करें',
+        'review-h2': '1,46,824 शिपर्स गलत नहीं हो सकते',
+        'footer-desc': 'किफ़ायती परिवहन समाधानों के साथ वैश्विक व्यापार को सरल बनाना — समुद्र, हवा और ज़मीन पर विश्वसनीयता, गति और दक्षता।',
+        'join-us': 'हमसे जुड़ें',
+        'lang-btn': 'English',
+        'lang-attr': 'hi',
+        'lang-font': '"Noto Sans Devanagari", sans-serif',
+        'toast-title': 'भाषा बदली गई',
+        'toast-desc': 'अब हिंदी में दिख रहा है',
+      }
+    };
+
+    /* Cycle order: en → ta → hi → en */
+    const langCycle = ['en', 'ta', 'hi'];
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+      const nextIdx = (langCycle.indexOf(currentLang) + 1) % langCycle.length;
+      currentLang = langCycle[nextIdx];
+      applyLanguage(currentLang);
+    }
+
+    function applyLanguage(code) {
+      const lang = i18n[code];
+      const htmlEl = document.getElementById('html-root');
+
+      // html[lang] attribute & body font
+      htmlEl.setAttribute('lang', lang['lang-attr']);
+      document.body.style.fontFamily = lang['lang-font'];
+
+      // Page title
+      document.title = lang['site-title'];
+
+      // Language button label (shows what comes NEXT)
+      document.getElementById('lang-label').textContent = lang['lang-btn'];
+
+      // Nav links
+      const navLinks = document.querySelectorAll('nav a');
+      const navKeys = ['nav-pricing', 'nav-services', 'nav-tools', 'nav-company', 'nav-signin'];
+      navLinks.forEach((el, i) => {
+        if (navKeys[i] && lang[navKeys[i]]) el.firstChild.textContent = lang[navKeys[i]];
+      });
+
+      // Hero section
+      const heroH1 = document.querySelector('h1.text-4xl');
+      if (heroH1) heroH1.innerHTML = lang['hero-h1'];
+      const heroPara = document.querySelector('p.text-sm.sm\\:text-base.text-slate-300');
+      if (heroPara) heroPara.textContent = lang['hero-sub'];
+      const heroCta = document.querySelector('button[onclick="openQuoteModal()"]');
+      if (heroCta) heroCta.textContent = lang['hero-cta'];
+
+      // Join us button
+      const joinBtns = document.querySelectorAll('#auth-header-btn-slot a');
+      joinBtns.forEach(el => {
+        const t = el.textContent.trim();
+        if (t === 'Join us' || t === 'இணையுங்கள்' || t === 'हमसे जुड़ें') el.textContent = lang['join-us'];
+      });
+
+      // Tracker
+      setInnerBySelector('#radar h2', lang['tracker-h2']);
+      const trackBtn = document.querySelector('button[onclick="runTrackingSearch()"]');
+      if (trackBtn) trackBtn.textContent = lang['tracker-btn'];
+
+      // Reviews section
+      setInnerBySelector('#company h2', lang['review-h2']);
+
+      // Pricing
+      setInnerBySelector('#pricing h2', lang['pricing-h2']);
+      const pricingSubEl = document.querySelector('#pricing .text-center p');
+      if (pricingSubEl) pricingSubEl.textContent = lang['pricing-sub'];
+
+      // Pricing CTA buttons
+      const planCtaBtns = document.querySelectorAll('#pricing .grid button');
+      const planCtaKeys = ['plan1-cta', 'plan2-cta', 'plan3-cta'];
+      planCtaBtns.forEach((btn, i) => { if (planCtaKeys[i] && lang[planCtaKeys[i]]) btn.textContent = lang[planCtaKeys[i]]; });
+
+      // Footer desc
+      const footerDesc = document.querySelector('footer p.text-slate-400');
+      if (footerDesc) footerDesc.textContent = lang['footer-desc'];
+
+      showToast(lang['toast-title'], lang['toast-desc']);
+    }
+    function setTextBySelector(selector, text) {
+      const el = document.querySelector(selector);
+      if (el && text) el.textContent = text;
+    }
+    function setInnerBySelector(selector, html) {
+      const el = document.querySelector(selector);
+      if (el && html) el.innerHTML = html;
+    }
+  </script>
+
+
+  <!-- Additive operations console for the public UI demo. -->
+  <div id="vertix-ops-overlay" hidden role="dialog" aria-modal="true" aria-label="Vertix operations console">
+    <div id="vertix-ops-toolbar"><strong>VERTIX · OPERATIONS CONSOLE</strong><button id="vertix-ops-close" type="button">Close</button></div>
+    <iframe id="vertix-ops-frame" title="Vertix operations dashboard"></iframe>
+  </div>
+  <button id="vertix-ops-launch" type="button" aria-haspopup="dialog" aria-controls="vertix-ops-overlay">Operations</button>
+  <script>
+    (() => {
+      const launch = document.getElementById('vertix-ops-launch');
+      const overlay = document.getElementById('vertix-ops-overlay');
+      const close = document.getElementById('vertix-ops-close');
+      const frame = document.getElementById('vertix-ops-frame');
+      const encodedOperationsDocument = [
+        'PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CiAgPG1ldGEgY2hhcnNldD0idXRmLTgiPgogIDxtZXRhIG5hbWU9InZpZXdwb3J0IiBj',
+        'b250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSI+CiAgPG1ldGEgbmFtZT0idGhlbWUtY29sb3IiIGNvbnRlbnQ9IiMwYTBkMTQi',
+        'PgogIDx0aXRsZT5WZXJ0aXggT3BlcmF0aW9ucyB8IEZyZWlnaHQgQ29udHJvbDwvdGl0bGU+CiAgPHN0eWxlPgogICAgOnJvb3R7Y29sb3Itc2NoZW1lOmRh',
+        'cms7LS1iZzojMGEwZDE0Oy0tcGFuZWw6IzE0MTcyMDstLXBhbmVsMjojMWIyMDJjOy0tbGluZTpyZ2JhKDI1NSwyNTUsMjU1LC4xKTstLW11dGVkOiM5YWE0',
+        'YjY7LS10ZXh0OiNmNGY2ZmE7LS1saW1lOiNlNmZjNTI7LS1ibHVlOiM2ODdjZmY7LS1yZWQ6I2ZmNzI3ZDstLWdyZWVuOiNhNGVkOWI7LS1yYWRpdXM6MTZw',
+        'eDtmb250LWZhbWlseTpJbnRlcix1aS1zYW5zLXNlcmlmLHN5c3RlbS11aSwtYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCwiU2Vnb2UgVUkiLHNh',
+        'bnMtc2VyaWZ9CiAgICAqe2JveC1zaXppbmc6Ym9yZGVyLWJveH1ib2R5e21hcmdpbjowO21pbi1oZWlnaHQ6MTAwdmg7Y29sb3I6dmFyKC0tdGV4dCk7YmFj',
+        'a2dyb3VuZDpyYWRpYWwtZ3JhZGllbnQoY2lyY2xlIGF0IDglIDMlLHJnYmEoMjMwLDI1Miw4MiwuMDgpLHRyYW5zcGFyZW50IDI4JSkscmFkaWFsLWdyYWRp',
+        'ZW50KGNpcmNsZSBhdCA5MyUgODIlLHJnYmEoODYsMTEwLDI1NSwuMSksdHJhbnNwYXJlbnQgMjglKSx2YXIoLS1iZyl9CiAgICBidXR0b24saW5wdXQsc2Vs',
+        'ZWN0LHRleHRhcmVhe2ZvbnQ6aW5oZXJpdH1idXR0b257Y3Vyc29yOnBvaW50ZXJ9YXtjb2xvcjp2YXIoLS1saW1lKTt0ZXh0LWRlY29yYXRpb246bm9uZX0u',
+        'c2hlbGx7bWF4LXdpZHRoOjE0NDBweDttYXJnaW46MCBhdXRvO3BhZGRpbmc6MjRweCAyOHB4IDYwcHh9LnRvcGJhcntkaXNwbGF5OmZsZXg7YWxpZ24taXRl',
+        'bXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoyMHB4O2JvcmRlci1ib3R0b206MXB4IHNvbGlkIHZhcigtLWxpbmUpO3BhZGRp',
+        'bmc6NnB4IDAgMjBweH0uYnJhbmR7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweH0uYnJhbmRtYXJre3dpZHRoOjQycHg7aGVpZ2h0',
+        'OjQycHg7Ym9yZGVyLXJhZGl1czoxM3B4O2Rpc3BsYXk6Z3JpZDtwbGFjZS1pdGVtczpjZW50ZXI7YmFja2dyb3VuZDp2YXIoLS1saW1lKTtjb2xvcjojMTAx',
+        'MzBhO2ZvbnQtd2VpZ2h0Ojk1MDtsZXR0ZXItc3BhY2luZzotMnB4O2JveC1zaGFkb3c6MCAwIDI4cHggLTJweCByZ2JhKDIzMCwyNTIsODIsLjQpfS5icmFu',
+        'ZC1uYW1le2ZvbnQtd2VpZ2h0Ojg1MDtsZXR0ZXItc3BhY2luZzouMTNlbTtmb250LXNpemU6MTRweH0uYnJhbmQtc3Vie2NvbG9yOnZhcigtLW11dGVkKTtm',
+        'b250LXNpemU6MTFweDtsZXR0ZXItc3BhY2luZzouMTRlbTt0ZXh0LXRyYW5zZm9ybTp1cHBlcmNhc2U7bWFyZ2luLXRvcDozcHh9LnRvcHJpZ2h0e2Rpc3Bs',
+        'YXk6ZmxleDthbGlnbi1pdGVtczpjZW50ZXI7Z2FwOjEwcHh9LnN0YXR1cy1jaGlwLC5leWVicm93e2ZvbnQtc2l6ZToxMXB4O2xldHRlci1zcGFjaW5nOi4x',
+        'M2VtO3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtjb2xvcjp2YXIoLS1tdXRlZCl9LnN0YXR1cy1jaGlwe2Rpc3BsYXk6ZmxleDthbGlnbi1pdGVtczpjZW50',
+        'ZXI7Z2FwOjhweDtwYWRkaW5nOjlweCAxMnB4O2JvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7Ym9yZGVyLXJhZGl1czo5OXB4fS5kb3R7d2lkdGg6N3B4',
+        'O2hlaWdodDo3cHg7Ym9yZGVyLXJhZGl1czo1MCU7YmFja2dyb3VuZDojODY5MGEyfS5kb3Qub2t7YmFja2dyb3VuZDp2YXIoLS1ncmVlbik7Ym94LXNoYWRv',
+        'dzowIDAgMTBweCAjYTRlZDlifS5kb3QuYmFke2JhY2tncm91bmQ6dmFyKC0tcmVkKX0KICAgIGgxLGgyLGgzLHB7bWFyZ2luLXRvcDowfWgxe2ZvbnQtc2l6',
+        'ZTpjbGFtcCgyOHB4LDR2dyw0MnB4KTtsZXR0ZXItc3BhY2luZzotLjA0NWVtO2xpbmUtaGVpZ2h0OjEuMDU7bWFyZ2luOjhweCAwIDEwcHh9aDJ7Zm9udC1z',
+        'aXplOjIwcHg7bGV0dGVyLXNwYWNpbmc6LS4wMjVlbTttYXJnaW46MCAwIDZweH1oM3tmb250LXNpemU6MTRweDttYXJnaW46MCAwIDZweH0ubXV0ZWR7Y29s',
+        'b3I6dmFyKC0tbXV0ZWQpfS5pbnRyb3twYWRkaW5nOjM0cHggMCAyNHB4O2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjthbGln',
+        'bi1pdGVtczpmbGV4LWVuZDtnYXA6MjJweH0uaW50cm8gcHtjb2xvcjp2YXIoLS1tdXRlZCk7bWF4LXdpZHRoOjY2MHB4O2xpbmUtaGVpZ2h0OjEuNjttYXJn',
+        'aW46MH0uZXllYnJvd3tjb2xvcjp2YXIoLS1saW1lKTtmb250LXdlaWdodDo3NTB9LmxheW91dHtkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5z',
+        'Om1pbm1heCgwLDEuMzVmcikgbWlubWF4KDMwMHB4LC42NWZyKTtnYXA6MThweH0uY2FyZHtiYWNrZ3JvdW5kOnJnYmEoMjAsMjMsMzIsLjg4KTtib3JkZXI6',
+        'MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6dmFyKC0tcmFkaXVzKTtwYWRkaW5nOjIxcHg7Ym94LXNoYWRvdzowIDE1cHggNDVweCByZ2Jh',
+        'KDAsMCwwLC4xOCl9LmNhcmQtaGVhZHtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6ZmxleC1zdGFydDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2Vlbjtn',
+        'YXA6MTJweDttYXJnaW4tYm90dG9tOjE3cHh9LmNhcmQtaGVhZCBwe2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTNweDtsaW5lLWhlaWdodDoxLjQ1',
+        'O21hcmdpbjowfS5mZWVkYmFjay1jYXJke2JvcmRlci1jb2xvcjpyZ2JhKDIzMCwyNTIsODIsLjE4KX0uZm9ybS1ncmlke2Rpc3BsYXk6Z3JpZDtncmlkLXRl',
+        'bXBsYXRlLWNvbHVtbnM6cmVwZWF0KDIsbWlubWF4KDAsMWZyKSk7Z2FwOjE0cHh9LmZpZWxke2Rpc3BsYXk6ZmxleDtmbGV4LWRpcmVjdGlvbjpjb2x1bW47',
+        'Z2FwOjdweDttaW4td2lkdGg6MH0uZmllbGQuZnVsbHtncmlkLWNvbHVtbjoxLy0xfWxhYmVse2ZvbnQtc2l6ZToxMnB4O2ZvbnQtd2VpZ2h0OjY1MDtjb2xv',
+        'cjojZDlkZWVhfWlucHV0LHNlbGVjdCx0ZXh0YXJlYXt3aWR0aDoxMDAlO2JvcmRlci1yYWRpdXM6MTBweDtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUp',
+        'O2NvbG9yOnZhcigtLXRleHQpO2JhY2tncm91bmQ6IzFiMjAyYztwYWRkaW5nOjExcHggMTJweDtvdXRsaW5lOm5vbmU7dHJhbnNpdGlvbjouMThzIGJvcmRl',
+        'ci1jb2xvciwuMThzIGJveC1zaGFkb3d9aW5wdXQ6Zm9jdXMsc2VsZWN0OmZvY3VzLHRleHRhcmVhOmZvY3Vze2JvcmRlci1jb2xvcjpyZ2JhKDIzMCwyNTIs',
+        'ODIsLjc1KTtib3gtc2hhZG93OjAgMCAwIDNweCByZ2JhKDIzMCwyNTIsODIsLjEpfWlucHV0OjpwbGFjZWhvbGRlcix0ZXh0YXJlYTo6cGxhY2Vob2xkZXJ7',
+        'Y29sb3I6IzcwN2E4ZH10ZXh0YXJlYXtyZXNpemU6dmVydGljYWw7bWluLWhlaWdodDoxMThweDtsaW5lLWhlaWdodDoxLjV9LmhpbnR7Y29sb3I6dmFyKC0t',
+        'bXV0ZWQpO2ZvbnQtc2l6ZToxMXB4O2xpbmUtaGVpZ2h0OjEuNDV9LmJ0bntib3JkZXI6MXB4IHNvbGlkIHRyYW5zcGFyZW50O2JvcmRlci1yYWRpdXM6MTBw',
+        'eDtwYWRkaW5nOjEwcHggMTRweDtmb250LXdlaWdodDo3NTA7Zm9udC1zaXplOjEzcHg7dHJhbnNpdGlvbjp0cmFuc2Zvcm0gLjE1cyxiYWNrZ3JvdW5kIC4x',
+        'NXMsYm9yZGVyLWNvbG9yIC4xNXN9LmJ0bjpob3Zlcnt0cmFuc2Zvcm06dHJhbnNsYXRlWSgtMXB4KX0uYnRuLXByaW1hcnl7YmFja2dyb3VuZDp2YXIoLS1s',
+        'aW1lKTtjb2xvcjojMTAxMzBhfS5idG4tcHJpbWFyeTpob3ZlcntiYWNrZ3JvdW5kOiNmMGZmN2R9LmJ0bi1zZWNvbmRhcnl7YmFja2dyb3VuZDpyZ2JhKDI1',
+        'NSwyNTUsMjU1LC4wNSk7Ym9yZGVyLWNvbG9yOnZhcigtLWxpbmUpO2NvbG9yOnZhcigtLXRleHQpfS5idG4tZGFuZ2Vye2JhY2tncm91bmQ6cmdiYSgyNTUs',
+        'MTE0LDEyNSwuMDgpO2JvcmRlci1jb2xvcjpyZ2JhKDI1NSwxMTQsMTI1LC4yNSk7Y29sb3I6I2ZmYWJiMX0uYnRuLXNte3BhZGRpbmc6N3B4IDEwcHg7Zm9u',
+        'dC1zaXplOjEycHh9LmZvcm0tYWN0aW9uc3tkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxMnB4O21hcmdpbi10b3A6MTVweH0ubm90aWNl',
+        'e2Rpc3BsYXk6bm9uZTtwYWRkaW5nOjExcHggMTNweDtib3JkZXItcmFkaXVzOjEwcHg7Zm9udC1zaXplOjEzcHg7bGluZS1oZWlnaHQ6MS40NTttYXJnaW46',
+        'MCAwIDE0cHh9Lm5vdGljZS5zaG93e2Rpc3BsYXk6YmxvY2t9Lm5vdGljZS5lcnJvcntiYWNrZ3JvdW5kOnJnYmEoMjU1LDExNCwxMjUsLjEpO2JvcmRlcjox',
+        'cHggc29saWQgcmdiYSgyNTUsMTE0LDEyNSwuMjgpO2NvbG9yOiNmZmMwYzR9Lm5vdGljZS5zdWNjZXNze2JhY2tncm91bmQ6cmdiYSgxNjQsMjM3LDE1NSwu',
+        'MDgpO2JvcmRlcjoxcHggc29saWQgcmdiYSgxNjQsMjM3LDE1NSwuMjMpO2NvbG9yOiNjOWY2YzN9Lm5vdGljZS5pbmZve2JhY2tncm91bmQ6cmdiYSgxMDQs',
+        'MTI0LDI1NSwuMDkpO2JvcmRlcjoxcHggc29saWQgcmdiYSgxMDQsMTI0LDI1NSwuMjMpO2NvbG9yOiNkMmQ4ZmZ9LnJhdGluZ3tkaXNwbGF5OmZsZXg7Z2Fw',
+        'OjhweDtmbGV4LXdyYXA6d3JhcH0ucmF0aW5nLW9wdGlvbntwb3NpdGlvbjpyZWxhdGl2ZX0ucmF0aW5nLW9wdGlvbiBpbnB1dHtwb3NpdGlvbjphYnNvbHV0',
+        'ZTtvcGFjaXR5OjA7d2lkdGg6MXB4O2hlaWdodDoxcHh9LnJhdGluZy1vcHRpb24gc3BhbntkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3Rp',
+        'ZnktY29udGVudDpjZW50ZXI7d2lkdGg6NDRweDtoZWlnaHQ6NDBweDtib3JkZXItcmFkaXVzOjlweDtiYWNrZ3JvdW5kOiMxYjIwMmM7Ym9yZGVyOjFweCBz',
+        'b2xpZCB2YXIoLS1saW5lKTtjb2xvcjojYmJjNGQ1O2N1cnNvcjpwb2ludGVyfS5yYXRpbmctb3B0aW9uIGlucHV0OmNoZWNrZWQrc3Bhbntib3JkZXItY29s',
+        'b3I6dmFyKC0tbGltZSk7YmFja2dyb3VuZDpyZ2JhKDIzMCwyNTIsODIsLjEyKTtjb2xvcjp2YXIoLS1saW1lKX0uYWRtaW4tY2FyZHthbGlnbi1zZWxmOnN0',
+        'YXJ0fS5hZG1pbi1jYXJkIC5mb3JtLWdyaWR7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmcn0ua2V5LXdyYXB7cG9zaXRpb246cmVsYXRpdmV9LmtleS13cmFw',
+        'IGlucHV0e3BhZGRpbmctcmlnaHQ6NDhweH0udG9nZ2xlLWtleXtwb3NpdGlvbjphYnNvbHV0ZTtyaWdodDo4cHg7dG9wOjUwJTt0cmFuc2Zvcm06dHJhbnNs',
+        'YXRlWSgtNTAlKTtib3JkZXI6MDtiYWNrZ3JvdW5kOnRyYW5zcGFyZW50O2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTFweH0uYWxsb3ctaGludHtw',
+        'YWRkaW5nOjExcHggMTJweDtiYWNrZ3JvdW5kOnJnYmEoMjMwLDI1Miw4MiwuMDU1KTtib3JkZXI6MXB4IHNvbGlkIHJnYmEoMjMwLDI1Miw4MiwuMTMpO2Jv',
+        'cmRlci1yYWRpdXM6MTBweDtjb2xvcjojZDllM2EwO2ZvbnQtc2l6ZToxMnB4O2xpbmUtaGVpZ2h0OjEuNDV9Lndhcm5pbmd7bWFyZ2luLXRvcDoxNHB4O3Bh',
+        'ZGRpbmc6MTJweDtib3JkZXItcmFkaXVzOjExcHg7Ym9yZGVyOjFweCBzb2xpZCByZ2JhKDI1NSwxOTAsOTIsLjI0KTtiYWNrZ3JvdW5kOnJnYmEoMjU1LDE5',
+        'MCw5MiwuMDcpO2NvbG9yOiNmMWQzYTI7Zm9udC1zaXplOjEycHg7bGluZS1oZWlnaHQ6MS41fS53YXJuaW5nIHN0cm9uZ3tjb2xvcjojZmZlM2FjfS5mb290',
+        'bm90ZXtjb2xvcjojNzg4Mjk2O2ZvbnQtc2l6ZToxMXB4O2xpbmUtaGVpZ2h0OjEuNTttYXJnaW46MTZweCAwIDB9CiAgICAuZGFzaGJvYXJke2Rpc3BsYXk6',
+        'bm9uZTttYXJnaW4tdG9wOjI4cHh9LmRhc2hib2FyZC5hY3RpdmV7ZGlzcGxheTpibG9ja30uZGFzaC10aXRsZXtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250',
+        'ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6Y2VudGVyO2dhcDoxNXB4O21hcmdpbi1ib3R0b206MTVweH0uZGFzaC10aXRsZSBwe21hcmdpbjo0cHgg',
+        'MCAwO2NvbG9yOnZhcigtLW11dGVkKTtmb250LXNpemU6MTNweH0udGFic3tkaXNwbGF5OmZsZXg7Z2FwOjdweDtvdmVyZmxvdzphdXRvO3BhZGRpbmc6NXB4',
+        'IDAgMTRweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCB2YXIoLS1saW5lKTttYXJnaW4tYm90dG9tOjE4cHh9LnRhYnt3aGl0ZS1zcGFjZTpub3dyYXA7cGFk',
+        'ZGluZzo5cHggMTRweDtib3JkZXI6MXB4IHNvbGlkIHRyYW5zcGFyZW50O2JvcmRlci1yYWRpdXM6OXB4O2JhY2tncm91bmQ6dHJhbnNwYXJlbnQ7Y29sb3I6',
+        'dmFyKC0tbXV0ZWQpO2ZvbnQtd2VpZ2h0OjcwMDtmb250LXNpemU6MTJweH0udGFiOmhvdmVye2NvbG9yOnZhcigtLXRleHQpO2JhY2tncm91bmQ6cmdiYSgy',
+        'NTUsMjU1LDI1NSwuMDQpfS50YWIuYWN0aXZle2JhY2tncm91bmQ6cmdiYSgyMzAsMjUyLDgyLC4xKTtib3JkZXItY29sb3I6cmdiYSgyMzAsMjUyLDgyLC4y',
+        'KTtjb2xvcjp2YXIoLS1saW1lKX0ucGFuZWx7ZGlzcGxheTpub25lfS5wYW5lbC5hY3RpdmV7ZGlzcGxheTpibG9ja30ubWV0cmljLWdyaWR7ZGlzcGxheTpn',
+        'cmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczpyZXBlYXQoNCxtaW5tYXgoMCwxZnIpKTtnYXA6MTJweDttYXJnaW4tYm90dG9tOjE3cHh9Lm1ldHJpY3twYWRk',
+        'aW5nOjE2cHg7Ym9yZGVyLXJhZGl1czoxM3B4O2JhY2tncm91bmQ6dmFyKC0tcGFuZWwyKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpfS5tZXRyaWMt',
+        'bGFiZWx7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxMXB4O3RleHQtdHJhbnNmb3JtOnVwcGVyY2FzZTtsZXR0ZXItc3BhY2luZzouMWVtfS5tZXRy',
+        'aWMtdmFsdWV7Zm9udC1zaXplOjI2cHg7bGV0dGVyLXNwYWNpbmc6LS4wNGVtO2ZvbnQtd2VpZ2h0OjgwMDttYXJnaW4tdG9wOjlweDtvdmVyZmxvdy13cmFw',
+        'OmFueXdoZXJlfS5tZXRyaWMtbm90ZXtmb250LXNpemU6MTFweDtjb2xvcjp2YXIoLS1tdXRlZCk7bWFyZ2luLXRvcDo0cHh9LnNwbGl0e2Rpc3BsYXk6Z3Jp',
+        'ZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcjtnYXA6MTVweH0uc3RhY2t7ZGlzcGxheTpncmlkO2dhcDoxNXB4fS5hZG1pbi1mb3Jte21hcmdpbi1i',
+        'b3R0b206MTdweH0uc2VjdGlvbi10aXRsZXtkaXNwbGF5OmZsZXg7YWxpZ24taXRlbXM6Y2VudGVyO2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dh',
+        'cDoxMnB4O21hcmdpbjoycHggMCAxNHB4fS50YWJsZS13cmFwe292ZXJmbG93OmF1dG87Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtib3JkZXItcmFk',
+        'aXVzOjEycHh9dGFibGV7Ym9yZGVyLWNvbGxhcHNlOmNvbGxhcHNlO3dpZHRoOjEwMCU7bWluLXdpZHRoOjYyMHB4O2ZvbnQtc2l6ZToxMnB4fXRoLHRke3Rl',
+        'eHQtYWxpZ246bGVmdDtwYWRkaW5nOjEycHggMTNweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCByZ2JhKDI1NSwyNTUsMjU1LC4wNyk7dmVydGljYWwtYWxp',
+        'Z246dG9wfXRoe2NvbG9yOiNhZWI3Yzg7YmFja2dyb3VuZDpyZ2JhKDI1NSwyNTUsMjU1LC4wMzUpO2ZvbnQtc2l6ZToxMHB4O3RleHQtdHJhbnNmb3JtOnVw',
+        'cGVyY2FzZTtsZXR0ZXItc3BhY2luZzouMDllbX10Ym9keSB0cjpsYXN0LWNoaWxkIHRke2JvcmRlci1ib3R0b206MH10ZHtjb2xvcjojZTRlOGYwfXRkIHNt',
+        'YWxse2Rpc3BsYXk6YmxvY2s7Y29sb3I6dmFyKC0tbXV0ZWQpO21hcmdpbi10b3A6NHB4fS5sb3d7Y29sb3I6I2ZmYjI3Mztmb250LXdlaWdodDo3NTB9LmJh',
+        'ZGdle2Rpc3BsYXk6aW5saW5lLWZsZXg7cGFkZGluZzo0cHggOHB4O2JvcmRlci1yYWRpdXM6OTlweDtiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsLjA2',
+        'KTtjb2xvcjojY2RkNGUyO2ZvbnQtc2l6ZToxMHB4O3RleHQtdHJhbnNmb3JtOmNhcGl0YWxpemV9LmJhZGdlLmxvd3tiYWNrZ3JvdW5kOnJnYmEoMjU1LDE3',
+        'OCwxMTUsLjEpO2NvbG9yOiNmZmMxOGN9LmJhZGdlLmdvb2R7YmFja2dyb3VuZDpyZ2JhKDE2NCwyMzcsMTU1LC4xKTtjb2xvcjojYmFmNGIzfS5lbXB0eXtw',
+        'YWRkaW5nOjIycHg7dGV4dC1hbGlnbjpjZW50ZXI7Y29sb3I6dmFyKC0tbXV0ZWQpO2ZvbnQtc2l6ZToxM3B4fS5saW5lLWl0ZW1ze2Rpc3BsYXk6Z3JpZDtn',
+        'YXA6OXB4fS5saW5lLWl0ZW17ZGlzcGxheTpncmlkO2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnIgMS4zNWZyIC42NWZyIC44ZnIgYXV0bztnYXA6OHB4O2Fs',
+        'aWduLWl0ZW1zOmNlbnRlcn0ubGluZS1pdGVtIGlucHV0e3BhZGRpbmc6OXB4IDEwcHg7Zm9udC1zaXplOjEycHh9LnJlbW92ZS1saW5le3dpZHRoOjM0cHg7',
+        'aGVpZ2h0OjM0cHg7Ym9yZGVyLXJhZGl1czo4cHg7Ym9yZGVyOjFweCBzb2xpZCB2YXIoLS1saW5lKTtiYWNrZ3JvdW5kOnJnYmEoMjU1LDI1NSwyNTUsLjA0',
+        'KTtjb2xvcjojZmZhYmIxfS5vcmRlci1jb250cm9sc3tkaXNwbGF5OmdyaWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjEzNXB4IG1pbm1heCgxMzBweCwxZnIp',
+        'IGF1dG87Z2FwOjdweDttaW4td2lkdGg6MzMwcHh9Lm9yZGVyLWNvbnRyb2xzIHNlbGVjdCwub3JkZXItY29udHJvbHMgaW5wdXR7cGFkZGluZzo3cHg7Zm9u',
+        'dC1zaXplOjExcHh9LmZlZWRiYWNrLWNvbnRyb2xze2Rpc3BsYXk6ZmxleDtnYXA6NnB4O2ZsZXgtd3JhcDp3cmFwfS5yZXBvcnQtZ3JpZHtkaXNwbGF5Omdy',
+        'aWQ7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5zOnJlcGVhdCgyLG1pbm1heCgwLDFmcikpO2dhcDoxM3B4fS5yZXBvcnQtYm94e2JhY2tncm91bmQ6dmFyKC0tcGFu',
+        'ZWwyKTtib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpO2JvcmRlci1yYWRpdXM6MTJweDtwYWRkaW5nOjE1cHg7bWluLXdpZHRoOjB9LnJlcG9ydC1ib3gg',
+        'cHJle3doaXRlLXNwYWNlOnByZS13cmFwO3dvcmQtYnJlYWs6YnJlYWstd29yZDtjb2xvcjojYzVjZWRlO2ZvbnQ6MTFweC8xLjU1IHVpLW1vbm9zcGFjZSxT',
+        'Rk1vbm8tUmVndWxhcixNZW5sbyxtb25vc3BhY2U7bWF4LWhlaWdodDozNDBweDtvdmVyZmxvdzphdXRvO21hcmdpbjoxMHB4IDAgMH0uaW5saW5lLXN0YXR1',
+        'c3tjb2xvcjp2YXIoLS1tdXRlZCk7Zm9udC1zaXplOjEycHh9LmhpZGRlbntkaXNwbGF5Om5vbmUhaW1wb3J0YW50fS5sb2FkaW5ne29wYWNpdHk6LjY1O3Bv',
+        'aW50ZXItZXZlbnRzOm5vbmV9Zm9vdGVye21hcmdpbi10b3A6MjdweDtib3JkZXItdG9wOjFweCBzb2xpZCB2YXIoLS1saW5lKTtwYWRkaW5nLXRvcDoxNnB4',
+        'O2NvbG9yOiM3NzgxOTU7Zm9udC1zaXplOjExcHg7ZGlzcGxheTpmbGV4O2p1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuO2dhcDoxMnB4O2ZsZXgtd3Jh',
+        'cDp3cmFwfQogICAgQG1lZGlhKG1heC13aWR0aDo5MDBweCl7LmxheW91dHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfS5hZG1pbi1jYXJke21heC13aWR0',
+        'aDpub25lfS5tZXRyaWMtZ3JpZHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDIsbWlubWF4KDAsMWZyKSl9LmludHJve2FsaWduLWl0ZW1zOmZsZXgt',
+        'c3RhcnQ7ZmxleC1kaXJlY3Rpb246Y29sdW1ufS5zcGxpdHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfX0KICAgIEBtZWRpYShtYXgtd2lkdGg6NjAwcHgp',
+        'ey5zaGVsbHtwYWRkaW5nOjE2cHggMTRweCA0MHB4fS50b3BiYXJ7YWxpZ24taXRlbXM6ZmxleC1zdGFydH0udG9wcmlnaHR7YWxpZ24taXRlbXM6ZmxleC1l',
+        'bmQ7ZmxleC1kaXJlY3Rpb246Y29sdW1ufS5zdGF0dXMtY2hpcHtmb250LXNpemU6OXB4O3BhZGRpbmc6N3B4IDlweH0uYnJhbmRtYXJre3dpZHRoOjM2cHg7',
+        'aGVpZ2h0OjM2cHh9LmludHJve3BhZGRpbmc6MjdweCAwIDE4cHh9LmNhcmR7cGFkZGluZzoxNnB4fS5mb3JtLWdyaWR7Z3JpZC10ZW1wbGF0ZS1jb2x1bW5z',
+        'OjFmcn0uZmllbGQuZnVsbHtncmlkLWNvbHVtbjphdXRvfS5tZXRyaWMtZ3JpZHtnYXA6OHB4fS5tZXRyaWN7cGFkZGluZzoxMnB4fS5tZXRyaWMtdmFsdWV7',
+        'Zm9udC1zaXplOjIycHh9LnJlcG9ydC1ncmlke2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnJ9LmRhc2gtdGl0bGV7YWxpZ24taXRlbXM6ZmxleC1zdGFydDtm',
+        'bGV4LWRpcmVjdGlvbjpjb2x1bW59LmxpbmUtaXRlbXtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyIDFmcn0ubGluZS1pdGVtIGlucHV0Om50aC1jaGlsZCgy',
+        'KXtncmlkLWNvbHVtbjoyfS5saW5lLWl0ZW0gLnJlbW92ZS1saW5le2dyaWQtY29sdW1uOjI7anVzdGlmeS1zZWxmOmVuZH0uZm9ybS1hY3Rpb25ze2FsaWdu',
+        'LWl0ZW1zOmZsZXgtc3RhcnQ7ZmxleC1kaXJlY3Rpb246Y29sdW1ufS5mb3JtLWFjdGlvbnMgLmJ0bnt3aWR0aDoxMDAlfX0KICA8L3N0eWxlPgo8L2hlYWQ+',
+        'Cjxib2R5PgogIDxkaXYgY2xhc3M9InNoZWxsIj4KICAgIDxoZWFkZXIgY2xhc3M9InRvcGJhciI+CiAgICAgIDxkaXYgY2xhc3M9ImJyYW5kIj48ZGl2IGNs',
+        'YXNzPSJicmFuZG1hcmsiIGFyaWEtaGlkZGVuPSJ0cnVlIj5WeDwvZGl2PjxkaXY+PGRpdiBjbGFzcz0iYnJhbmQtbmFtZSI+VkVSVElYPC9kaXY+PGRpdiBj',
+        'bGFzcz0iYnJhbmQtc3ViIj5GcmVpZ2h0IG9wZXJhdGlvbnM8L2Rpdj48L2Rpdj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0idG9wcmlnaHQiPjxkaXYgY2xh',
+        'c3M9InN0YXR1cy1jaGlwIiBhcmlhLWxpdmU9InBvbGl0ZSI+PHNwYW4gaWQ9ImhlYWx0aERvdCIgY2xhc3M9ImRvdCI+PC9zcGFuPjxzcGFuIGlkPSJoZWFs',
+        'dGhUZXh0Ij5DaGVja2luZyBBUEkgc3RhdHVzPC9zcGFuPjwvZGl2PjxidXR0b24gaWQ9ImxvZ291dEJ0biIgY2xhc3M9ImJ0biBidG4tc2Vjb25kYXJ5IGJ0',
+        'bi1zbSBoaWRkZW4iIHR5cGU9ImJ1dHRvbiI+TG9nIG91dDwvYnV0dG9uPjwvZGl2PgogICAgPC9oZWFkZXI+CiAgICA8bWFpbj4KICAgICAgPHNlY3Rpb24g',
+        'Y2xhc3M9ImludHJvIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPkN1c3RvbWVyIGNhcmUgwrcgT3BlcmF0aW9ucyBjb250cm9sPC9kaXY+PGgxPkV2ZXJ5',
+        'IHNoaXBtZW50LDxicj5ldmVyeSBzaWduYWwuPC9oMT48cD5TaGFyZSB5b3VyIGV4cGVyaWVuY2Ugd2l0aCBvdXIgdGVhbSwgb3Igc2lnbiBpbiB0byBtYW5h',
+        'Z2UgaW52ZW50b3J5LCBvcmRlcnMgYW5kIHNlcnZpY2UgZmVlZGJhY2sgZnJvbSBvbmUgb3BlcmF0aW9ucyB3b3Jrc3BhY2UuPC9wPjwvZGl2Pjwvc2VjdGlv',
+        'bj4KICAgICAgPGRpdiBjbGFzcz0ibGF5b3V0Ij4KICAgICAgICA8c2VjdGlvbiBjbGFzcz0iY2FyZCBmZWVkYmFjay1jYXJkIiBhcmlhLWxhYmVsbGVkYnk9',
+        'ImZlZWRiYWNrVGl0bGUiPgogICAgICAgICAgPGRpdiBjbGFzcz0iY2FyZC1oZWFkIj48ZGl2PjxkaXYgY2xhc3M9ImV5ZWJyb3ciPkN1c3RvbWVyIHZvaWNl',
+        'PC9kaXY+PGgyIGlkPSJmZWVkYmFja1RpdGxlIj5TZW5kIHVzIHlvdXIgZmVlZGJhY2s8L2gyPjxwPlRlbGwgdXMgd2hhdCB3ZW50IHdlbGwgb3Igd2hlcmUg',
+        'd2UgY2FuIGRvIGJldHRlci4gUmVxdWlyZWQgZmllbGRzIGFyZSBtYXJrZWQuPC9wPjwvZGl2PjxzcGFuIGNsYXNzPSJiYWRnZSI+UHVibGljIGZvcm08L3Nw',
+        'YW4+PC9kaXY+CiAgICAgICAgICA8ZGl2IGlkPSJmZWVkYmFja05vdGljZSIgY2xhc3M9Im5vdGljZSIgcm9sZT0ic3RhdHVzIiBhcmlhLWxpdmU9InBvbGl0',
+        'ZSI+PC9kaXY+CiAgICAgICAgICA8Zm9ybSBpZD0icHVibGljRmVlZGJhY2tGb3JtIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZm9ybS1ncmlkIj4KICAg',
+        'ICAgICAgICAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0iY3VzdG9tZXJOYW1lIj5OYW1lICo8L2xhYmVsPjxpbnB1dCBpZD0iY3VzdG9tZXJO',
+        'YW1lIiBuYW1lPSJjdXN0b21lcl9uYW1lIiBhdXRvY29tcGxldGU9Im5hbWUiIHJlcXVpcmVkIG1heGxlbmd0aD0iMTIwIiBwbGFjZWhvbGRlcj0iWW91ciBu',
+        'YW1lIj48L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0iY3VzdG9tZXJFbWFpbCI+RW1haWwgKjwvbGFiZWw+PGlu',
+        'cHV0IGlkPSJjdXN0b21lckVtYWlsIiBuYW1lPSJlbWFpbCIgdHlwZT0iZW1haWwiIGF1dG9jb21wbGV0ZT0iZW1haWwiIHJlcXVpcmVkIG1heGxlbmd0aD0i',
+        'MjU0IiBwbGFjZWhvbGRlcj0ieW91QGNvbXBhbnkuY29tIj48L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0ib3Jk',
+        'ZXJSZWZlcmVuY2UiPk9yZGVyIHJlZmVyZW5jZSA8c3BhbiBjbGFzcz0ibXV0ZWQiPihvcHRpb25hbCk8L3NwYW4+PC9sYWJlbD48aW5wdXQgaWQ9Im9yZGVy',
+        'UmVmZXJlbmNlIiBuYW1lPSJvcmRlcl9yZWZlcmVuY2UiIG1heGxlbmd0aD0iMTAwIiBwbGFjZWhvbGRlcj0iZS5nLiBWWC0xMDQyOCI+PC9kaXY+CiAgICAg',
+        'ICAgICAgICAgPGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbCBmb3I9ImZlZWRiYWNrVHlwZSI+Q2F0ZWdvcnkgKjwvbGFiZWw+PHNlbGVjdCBpZD0iZmVlZGJh',
+        'Y2tUeXBlIiBuYW1lPSJmZWVkYmFja190eXBlIiByZXF1aXJlZD48b3B0aW9uIHZhbHVlPSJyZXZpZXciPlJldmlldzwvb3B0aW9uPjxvcHRpb24gdmFsdWU9',
+        'ImNvbXBsYWludCI+Q29tcGxhaW50PC9vcHRpb24+PC9zZWxlY3Q+PC9kaXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iZmllbGQgZnVsbCI+PGxhYmVs',
+        'PlJhdGluZyAqPC9sYWJlbD48ZGl2IGNsYXNzPSJyYXRpbmciIHJvbGU9InJhZGlvZ3JvdXAiIGFyaWEtbGFiZWw9IlJhdGluZyBmcm9tIDEgdG8gNSI+CiAg',
+        'ICAgICAgICAgICAgICA8bGFiZWwgY2xhc3M9InJhdGluZy1vcHRpb24iPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFtZT0icmF0aW5nIiB2YWx1ZT0iMSIgcmVx',
+        'dWlyZWQ+PHNwYW4+MTwvc3Bhbj48L2xhYmVsPjxsYWJlbCBjbGFzcz0icmF0aW5nLW9wdGlvbiI+PGlucHV0IHR5cGU9InJhZGlvIiBuYW1lPSJyYXRpbmci',
+        'IHZhbHVlPSIyIj48c3Bhbj4yPC9zcGFuPjwvbGFiZWw+PGxhYmVsIGNsYXNzPSJyYXRpbmctb3B0aW9uIj48aW5wdXQgdHlwZT0icmFkaW8iIG5hbWU9InJh',
+        'dGluZyIgdmFsdWU9IjMiPjxzcGFuPjM8L3NwYW4+PC9sYWJlbD48bGFiZWwgY2xhc3M9InJhdGluZy1vcHRpb24iPjxpbnB1dCB0eXBlPSJyYWRpbyIgbmFt',
+        'ZT0icmF0aW5nIiB2YWx1ZT0iNCI+PHNwYW4+NDwvc3Bhbj48L2xhYmVsPjxsYWJlbCBjbGFzcz0icmF0aW5nLW9wdGlvbiI+PGlucHV0IHR5cGU9InJhZGlv',
+        'IiBuYW1lPSJyYXRpbmciIHZhbHVlPSI1Ij48c3Bhbj41PC9zcGFuPjwvbGFiZWw+CiAgICAgICAgICAgICAgPC9kaXY+PGRpdiBjbGFzcz0iaGludCI+MSA9',
+        'IG5lZWRzIGltcHJvdmVtZW50IMK3IDUgPSBleGNlbGxlbnQ8L2Rpdj48L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJmaWVsZCBmdWxsIj48bGFi',
+        'ZWwgZm9yPSJmZWVkYmFja01lc3NhZ2UiPk1lc3NhZ2UgKjwvbGFiZWw+PHRleHRhcmVhIGlkPSJmZWVkYmFja01lc3NhZ2UiIG5hbWU9Im1lc3NhZ2UiIHJl',
+        'cXVpcmVkIG1heGxlbmd0aD0iNTAwMCIgcGxhY2Vob2xkZXI9IlNoYXJlIGEgZmV3IGRldGFpbHMgd2l0aCBvdXIgdGVhbeKApiI+PC90ZXh0YXJlYT48L2Rp',
+        'dj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDxkaXYgY2xhc3M9ImZvcm0tYWN0aW9ucyI+PGJ1dHRvbiBpZD0iZmVlZGJhY2tTdWJtaXQiIGNs',
+        'YXNzPSJidG4gYnRuLXByaW1hcnkiIHR5cGU9InN1Ym1pdCI+U3VibWl0IGZlZWRiYWNrPC9idXR0b24+PHNwYW4gY2xhc3M9ImhpbnQiPllvdXIgbWVzc2Fn',
+        'ZSBpcyBzZW50IHRvIHRoZSBWZXJ0aXggb3BlcmF0aW9ucyBBUEkuPC9zcGFuPjwvZGl2PgogICAgICAgICAgPC9mb3JtPgogICAgICAgIDwvc2VjdGlvbj4K',
+        'ICAgICAgICA8YXNpZGUgY2xhc3M9ImNhcmQgYWRtaW4tY2FyZCIgYXJpYS1sYWJlbGxlZGJ5PSJhZG1pblRpdGxlIj4KICAgICAgICAgIDxkaXYgY2xhc3M9',
+        'ImNhcmQtaGVhZCI+PGRpdj48ZGl2IGNsYXNzPSJleWVicm93Ij5SZXN0cmljdGVkIGFjY2VzczwvZGl2PjxoMiBpZD0iYWRtaW5UaXRsZSI+T3BlcmF0aW9u',
+        'cyBzaWduIGluPC9oMj48cD5BZG1pbiBjcmVkZW50aWFscyBhcmUgdmFsaWRhdGVkIGJ5IHRoZSBvcGVyYXRpb25zIEFQSS48L3A+PC9kaXY+PC9kaXY+CiAg',
+        'ICAgICAgICA8ZGl2IGlkPSJsb2dpbk5vdGljZSIgY2xhc3M9Im5vdGljZSIgcm9sZT0ic3RhdHVzIiBhcmlhLWxpdmU9InBvbGl0ZSI+PC9kaXY+CiAgICAg',
+        'ICAgICA8Zm9ybSBpZD0ibG9naW5Gb3JtIj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZm9ybS1ncmlkIj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzPSJm',
+        'aWVsZCI+PGxhYmVsIGZvcj0iYWRtaW5FbWFpbCI+QWRtaW4gZW1haWwgKjwvbGFiZWw+PGlucHV0IGlkPSJhZG1pbkVtYWlsIiB0eXBlPSJlbWFpbCIgYXV0',
+        'b2NvbXBsZXRlPSJ1c2VybmFtZSIgcmVxdWlyZWQgbWF4bGVuZ3RoPSIyNTQiIHBsYWNlaG9sZGVyPSJuYW1lQHZlcnRpeC5jb20iPjwvZGl2PgogICAgICAg',
+        'ICAgICAgIDxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJvcHNLZXkiPk9wZXJhdGlvbnMga2V5ICo8L2xhYmVsPjxkaXYgY2xhc3M9ImtleS13cmFw',
+        'Ij48aW5wdXQgaWQ9Im9wc0tleSIgdHlwZT0icGFzc3dvcmQiIGF1dG9jb21wbGV0ZT0iY3VycmVudC1wYXNzd29yZCIgcmVxdWlyZWQgcGxhY2Vob2xkZXI9',
+        'IkVudGVyIHlvdXIgb3BlcmF0aW9ucyBrZXkiPjxidXR0b24gaWQ9InRvZ2dsZUtleSIgY2xhc3M9InRvZ2dsZS1rZXkiIHR5cGU9ImJ1dHRvbiIgYXJpYS1s',
+        'YWJlbD0iU2hvdyBvcGVyYXRpb25zIGtleSI+U2hvdzwvYnV0dG9uPjwvZGl2PjxzcGFuIGNsYXNzPSJoaW50Ij5EaXNwbGF5IGhpbnQ6IHVzZSB0aGUga2V5',
+        'IHByb3ZpZGVkIGJ5IHlvdXIgVmVydGl4IGFkbWluaXN0cmF0b3IuIE5vIGRlZmF1bHQga2V5IGlzIGVtYmVkZGVkIG9uIHRoaXMgcGFnZS48L3NwYW4+PC9k',
+        'aXY+CiAgICAgICAgICAgICAgPGRpdiBjbGFzcz0iZmllbGQiPjxkaXYgY2xhc3M9ImFsbG93LWhpbnQiPkFkbWluIGFsbG93bGlzdCBpbmNsdWRlcyA8c3Ry',
+        'b25nPnN1c2hhbnRuaDg4OEBnbWFpbC5jb208L3N0cm9uZz4uIFRoZSBBUEkgcmVtYWlucyB0aGUgYXV0aG9yaXR5IGZvciB2YWxpZGF0aW9uLjwvZGl2Pjwv',
+        'ZGl2PgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgPGRpdiBjbGFzcz0iZm9ybS1hY3Rpb25zIj48YnV0dG9uIGlkPSJsb2dpbkJ0biIgY2xhc3M9',
+        'ImJ0biBidG4tcHJpbWFyeSIgdHlwZT0ic3VibWl0Ij5PcGVuIG9wZXJhdGlvbnMgZGFzaGJvYXJkPC9idXR0b24+PC9kaXY+CiAgICAgICAgICA8L2Zvcm0+',
+        'CiAgICAgICAgICA8ZGl2IGNsYXNzPSJ3YXJuaW5nIj48c3Ryb25nPkVtYWlsIHN0YXR1cyAvIGNvbmZpZ3VyYXRpb24gd2FybmluZzwvc3Ryb25nPjxicj48',
+        'c3BhbiBpZD0iZW1haWxDb25maWdUZXh0Ij5DaGVja2luZyBBUEkgZW1haWwgY29uZmlndXJhdGlvbi4gRW1haWwgZGVsaXZlcnkgaXMgbm90IGNvbmZpcm1l',
+        'ZCBieSB0aGlzIHBhZ2UuPC9zcGFuPjwvZGl2PgogICAgICAgICAgPHAgY2xhc3M9ImZvb3Rub3RlIj5UaGUgb3BlcmF0aW9ucyBrZXkgaXMgaGVsZCBpbiB0',
+        'aGlzIGJyb3dzZXIgdGFi4oCZcyBzZXNzaW9uIHN0b3JhZ2UgYW5kIGNsZWFyZWQgd2hlbiB5b3UgbG9nIG91dC4gTmV2ZXIgc2hhcmUgY3JlZGVudGlhbHMg',
+        'b24gYSBwdWJsaWMgZGV2aWNlLjwvcD4KICAgICAgICA8L2FzaWRlPgogICAgICA8L2Rpdj4KICAgICAgPHNlY3Rpb24gaWQ9ImRhc2hib2FyZCIgY2xhc3M9',
+        'ImRhc2hib2FyZCIgYXJpYS1sYWJlbD0iQWRtaW4gb3BlcmF0aW9ucyBkYXNoYm9hcmQiPgogICAgICAgIDxkaXYgY2xhc3M9ImRhc2gtdGl0bGUiPjxkaXY+',
+        'PGRpdiBjbGFzcz0iZXllYnJvdyI+QXV0aGVudGljYXRlZCB3b3Jrc3BhY2U8L2Rpdj48aDI+T3BlcmF0aW9ucyBkYXNoYm9hcmQ8L2gyPjxwIGlkPSJkYXNo',
+        'Ym9hcmRTdWJ0aXRsZSI+Q29ubmVjdGVkIGRhdGEgZnJvbSB0aGUgVmVydGl4IG9wZXJhdGlvbnMgQVBJLjwvcD48L2Rpdj48ZGl2IHN0eWxlPSJkaXNwbGF5',
+        'OmZsZXg7Z2FwOjhweDtmbGV4LXdyYXA6d3JhcCI+PGJ1dHRvbiBpZD0icmVmcmVzaEJ0biIgY2xhc3M9ImJ0biBidG4tc2Vjb25kYXJ5IGJ0bi1zbSIgdHlw',
+        'ZT0iYnV0dG9uIj5SZWZyZXNoIGRhdGE8L2J1dHRvbj48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGlkPSJkYXNoYm9hcmROb3RpY2UiIGNsYXNzPSJub3Rp',
+        'Y2UiIHJvbGU9InN0YXR1cyIgYXJpYS1saXZlPSJwb2xpdGUiPjwvZGl2PgogICAgICAgIDxuYXYgY2xhc3M9InRhYnMiIHJvbGU9InRhYmxpc3QiIGFyaWEt',
+        'bGFiZWw9Ik9wZXJhdGlvbnMgc2VjdGlvbnMiPgogICAgICAgICAgPGJ1dHRvbiBjbGFzcz0idGFiIGFjdGl2ZSIgcm9sZT0idGFiIiBhcmlhLXNlbGVjdGVk',
+        'PSJ0cnVlIiBkYXRhLXRhYj0ib3ZlcnZpZXciPk92ZXJ2aWV3PC9idXR0b24+PGJ1dHRvbiBjbGFzcz0idGFiIiByb2xlPSJ0YWIiIGFyaWEtc2VsZWN0ZWQ9',
+        'ImZhbHNlIiBkYXRhLXRhYj0iaW52ZW50b3J5Ij5JbnZlbnRvcnk8L2J1dHRvbj48YnV0dG9uIGNsYXNzPSJ0YWIiIHJvbGU9InRhYiIgYXJpYS1zZWxlY3Rl',
+        'ZD0iZmFsc2UiIGRhdGEtdGFiPSJvcmRlcnMiPk9yZGVyczwvYnV0dG9uPjxidXR0b24gY2xhc3M9InRhYiIgcm9sZT0idGFiIiBhcmlhLXNlbGVjdGVkPSJm',
+        'YWxzZSIgZGF0YS10YWI9ImZlZWRiYWNrIj5GZWVkYmFjazwvYnV0dG9uPjxidXR0b24gY2xhc3M9InRhYiIgcm9sZT0idGFiIiBhcmlhLXNlbGVjdGVkPSJm',
+        'YWxzZSIgZGF0YS10YWI9InJlcG9ydHMiPlJlcG9ydHM8L2J1dHRvbj4KICAgICAgICA8L25hdj4KICAgICAgICA8c2VjdGlvbiBpZD0icGFuZWwtb3ZlcnZp',
+        'ZXciIGNsYXNzPSJwYW5lbCBhY3RpdmUiIHJvbGU9InRhYnBhbmVsIj4KICAgICAgICAgIDxkaXYgY2xhc3M9Im1ldHJpYy1ncmlkIj48ZGl2IGNsYXNzPSJt',
+        'ZXRyaWMiPjxkaXYgY2xhc3M9Im1ldHJpYy1sYWJlbCI+SW52ZW50b3J5IFNLVXM8L2Rpdj48ZGl2IGlkPSJtZXRyaWNJbnZlbnRvcnkiIGNsYXNzPSJtZXRy',
+        'aWMtdmFsdWUiPuKAlDwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYy1ub3RlIj5Gcm9tIGN1cnJlbnQgZGFzaGJvYXJkIHJlc3BvbnNlPC9kaXY+PC9kaXY+PGRp',
+        'diBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJtZXRyaWMtbGFiZWwiPkxvdyBzdG9jazwvZGl2PjxkaXYgaWQ9Im1ldHJpY0xvd1N0b2NrIiBjbGFzcz0i',
+        'bWV0cmljLXZhbHVlIj7igJQ8L2Rpdj48ZGl2IGNsYXNzPSJtZXRyaWMtbm90ZSI+UXVhbnRpdHkgYXQgb3IgYmVsb3cgdGhyZXNob2xkPC9kaXY+PC9kaXY+',
+        'PGRpdiBjbGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJtZXRyaWMtbGFiZWwiPk9yZGVyczwvZGl2PjxkaXYgaWQ9Im1ldHJpY09yZGVycyIgY2xhc3M9Im1l',
+        'dHJpYy12YWx1ZSI+4oCUPC9kaXY+PGRpdiBjbGFzcz0ibWV0cmljLW5vdGUiPkFsbCByZXR1cm5lZCBvcmRlciByZWNvcmRzPC9kaXY+PC9kaXY+PGRpdiBj',
+        'bGFzcz0ibWV0cmljIj48ZGl2IGNsYXNzPSJtZXRyaWMtbGFiZWwiPkZlZWRiYWNrPC9kaXY+PGRpdiBpZD0ibWV0cmljRmVlZGJhY2siIGNsYXNzPSJtZXRy',
+        'aWMtdmFsdWUiPuKAlDwvZGl2PjxkaXYgY2xhc3M9Im1ldHJpYy1ub3RlIj5BbGwgcmV0dXJuZWQgZmVlZGJhY2sgcmVjb3JkczwvZGl2PjwvZGl2PjwvZGl2',
+        'PgogICAgICAgICAgPGRpdiBjbGFzcz0ic3BsaXQiPjxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9ImNhcmQtaGVhZCI+PGRpdj48aDM+SW52ZW50b3J5',
+        'IHNuYXBzaG90PC9oMz48cD5MYXRlc3QgaW52ZW50b3J5IHJlY29yZHMgcmV0dXJuZWQgYnkgdGhlIEFQSS48L3A+PC9kaXY+PC9kaXY+PGRpdiBpZD0ib3Zl',
+        'cnZpZXdJbnZlbnRvcnkiIGNsYXNzPSJlbXB0eSI+Tm8gZGFzaGJvYXJkIGRhdGEgbG9hZGVkLjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9ImNhcmQiPjxkaXYg',
+        'Y2xhc3M9ImNhcmQtaGVhZCI+PGRpdj48aDM+UmVjZW50IG9yZGVyczwvaDM+PHA+T3JkZXIgcmVjb3JkcyBhcmUgc2hvd24gb25seSB3aGVuIHJldHVybmVk',
+        'IGJ5IHRoZSBBUEkuPC9wPjwvZGl2PjwvZGl2PjxkaXYgaWQ9Im92ZXJ2aWV3T3JkZXJzIiBjbGFzcz0iZW1wdHkiPk5vIGRhc2hib2FyZCBkYXRhIGxvYWRl',
+        'ZC48L2Rpdj48L2Rpdj48L2Rpdj4KICAgICAgICA8L3NlY3Rpb24+CiAgICAgICAgPHNlY3Rpb24gaWQ9InBhbmVsLWludmVudG9yeSIgY2xhc3M9InBhbmVs',
+        'IiByb2xlPSJ0YWJwYW5lbCI+CiAgICAgICAgICA8ZGl2IGNsYXNzPSJjYXJkIGFkbWluLWZvcm0iPjxkaXYgY2xhc3M9ImNhcmQtaGVhZCI+PGRpdj48aDMg',
+        'aWQ9ImludmVudG9yeUZvcm1UaXRsZSI+Q3JlYXRlIGludmVudG9yeSBpdGVtPC9oMz48cD5DcmVhdGUgYSBuZXcgU0tVIG9yIHNlbGVjdCBVcGRhdGUgb24g',
+        'YSByb3cgdG8gZWRpdCBhbiBleGlzdGluZyByZWNvcmQuPC9wPjwvZGl2PjxidXR0b24gaWQ9ImNhbmNlbEludmVudG9yeUVkaXQiIGNsYXNzPSJidG4gYnRu',
+        'LXNlY29uZGFyeSBidG4tc20gaGlkZGVuIiB0eXBlPSJidXR0b24iPkNhbmNlbCBlZGl0PC9idXR0b24+PC9kaXY+PGRpdiBpZD0iaW52ZW50b3J5Tm90aWNl',
+        'IiBjbGFzcz0ibm90aWNlIiByb2xlPSJzdGF0dXMiIGFyaWEtbGl2ZT0icG9saXRlIj48L2Rpdj4KICAgICAgICAgICAgPGZvcm0gaWQ9ImludmVudG9yeUZv',
+        'cm0iPjxpbnB1dCBpZD0iaW52ZW50b3J5SWQiIHR5cGU9ImhpZGRlbiI+PGRpdiBjbGFzcz0iZm9ybS1ncmlkIj48ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVs',
+        'IGZvcj0iaW52U2t1Ij5TS1UgKjwvbGFiZWw+PGlucHV0IGlkPSJpbnZTa3UiIHJlcXVpcmVkIG1heGxlbmd0aD0iMTAwIiBwbGFjZWhvbGRlcj0iU0tVLTAw',
+        'MSI+PC9kaXY+PGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbCBmb3I9Imludk5hbWUiPkl0ZW0gbmFtZSAqPC9sYWJlbD48aW5wdXQgaWQ9Imludk5hbWUiIHJl',
+        'cXVpcmVkIG1heGxlbmd0aD0iMTgwIiBwbGFjZWhvbGRlcj0iUGFsbGV0IHdyYXAiPjwvZGl2PjxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJpbnZR',
+        'dWFudGl0eSI+UXVhbnRpdHkgKjwvbGFiZWw+PGlucHV0IGlkPSJpbnZRdWFudGl0eSIgdHlwZT0ibnVtYmVyIiByZXF1aXJlZCBtaW49IjAiIHN0ZXA9IjEi',
+        'IHBsYWNlaG9sZGVyPSIwIj48L2Rpdj48ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0iaW52VGhyZXNob2xkIj5Mb3ctc3RvY2sgdGhyZXNob2xkICo8',
+        'L2xhYmVsPjxpbnB1dCBpZD0iaW52VGhyZXNob2xkIiB0eXBlPSJudW1iZXIiIHJlcXVpcmVkIG1pbj0iMCIgc3RlcD0iMSIgcGxhY2Vob2xkZXI9IjAiPjwv',
+        'ZGl2PjxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJpbnZDYXRlZ29yeSI+Q2F0ZWdvcnk8L2xhYmVsPjxpbnB1dCBpZD0iaW52Q2F0ZWdvcnkiIG1h',
+        'eGxlbmd0aD0iMTAwIiBwbGFjZWhvbGRlcj0iUGFja2FnaW5nIj48L2Rpdj48ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0iaW52VW5pdENvc3QiPlVu',
+        'aXQgY29zdDwvbGFiZWw+PGlucHV0IGlkPSJpbnZVbml0Q29zdCIgdHlwZT0ibnVtYmVyIiBtaW49IjAiIHN0ZXA9IjAuMDEiIHZhbHVlPSIwIj48L2Rpdj48',
+        'ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0iaW52U2FsZVByaWNlIj5TYWxlIHByaWNlPC9sYWJlbD48aW5wdXQgaWQ9ImludlNhbGVQcmljZSIgdHlw',
+        'ZT0ibnVtYmVyIiBtaW49IjAiIHN0ZXA9IjAuMDEiIHZhbHVlPSIwIj48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSJmb3JtLWFjdGlvbnMiPjxidXR0b24gaWQ9',
+        'ImludmVudG9yeVN1Ym1pdCIgY2xhc3M9ImJ0biBidG4tcHJpbWFyeSIgdHlwZT0ic3VibWl0Ij5DcmVhdGUgaXRlbTwvYnV0dG9uPjwvZGl2PjwvZm9ybT4K',
+        'ICAgICAgICAgIDwvZGl2PjxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9InNlY3Rpb24tdGl0bGUiPjxkaXY+PGgzPkludmVudG9yeSByZWdpc3Rlcjwv',
+        'aDM+PHNwYW4gY2xhc3M9ImlubGluZS1zdGF0dXMiPkxpdmUgcmVjb3JkcyBmcm9tIGRhc2hib2FyZCByZXNwb25zZTwvc3Bhbj48L2Rpdj48L2Rpdj48ZGl2',
+        'IGlkPSJpbnZlbnRvcnlUYWJsZSIgY2xhc3M9ImVtcHR5Ij5ObyBkYXNoYm9hcmQgZGF0YSBsb2FkZWQuPC9kaXY+PC9kaXY+CiAgICAgICAgPC9zZWN0aW9u',
+        'PgogICAgICAgIDxzZWN0aW9uIGlkPSJwYW5lbC1vcmRlcnMiIGNsYXNzPSJwYW5lbCIgcm9sZT0idGFicGFuZWwiPgogICAgICAgICAgPGRpdiBjbGFzcz0i',
+        'Y2FyZCBhZG1pbi1mb3JtIj48ZGl2IGNsYXNzPSJjYXJkLWhlYWQiPjxkaXY+PGgzPkNyZWF0ZSBwdXJjaGFzZSAvIHNhbGVzIG9yZGVyPC9oMz48cD5BZGQg',
+        'b3JkZXIgZGV0YWlscyBhbmQgSlNPTi1yZWFkeSBTS1UgbGluZSBpdGVtcy48L3A+PC9kaXY+PC9kaXY+PGRpdiBpZD0ib3JkZXJOb3RpY2UiIGNsYXNzPSJu',
+        'b3RpY2UiIHJvbGU9InN0YXR1cyIgYXJpYS1saXZlPSJwb2xpdGUiPjwvZGl2PgogICAgICAgICAgICA8Zm9ybSBpZD0ib3JkZXJGb3JtIj48ZGl2IGNsYXNz',
+        'PSJmb3JtLWdyaWQiPjxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJvcmRlcktpbmQiPk9yZGVyIHR5cGUgKjwvbGFiZWw+PHNlbGVjdCBpZD0ib3Jk',
+        'ZXJLaW5kIiByZXF1aXJlZD48b3B0aW9uIHZhbHVlPSJwcm9jdXJlbWVudCI+UHJvY3VyZW1lbnQgLyBwdXJjaGFzZTwvb3B0aW9uPjxvcHRpb24gdmFsdWU9',
+        'InNhbGVzIj5TYWxlczwvb3B0aW9uPjwvc2VsZWN0PjwvZGl2PjxkaXYgY2xhc3M9ImZpZWxkIj48bGFiZWwgZm9yPSJvcmRlckNvbXBhbnkiPkNvbXBhbnkg',
+        'KjwvbGFiZWw+PGlucHV0IGlkPSJvcmRlckNvbXBhbnkiIHJlcXVpcmVkIG1heGxlbmd0aD0iMTgwIiBwbGFjZWhvbGRlcj0iQ29tcGFueSBuYW1lIj48L2Rp',
+        'dj48ZGl2IGNsYXNzPSJmaWVsZCI+PGxhYmVsIGZvcj0ib3JkZXJDb250YWN0RW1haWwiPkNvbnRhY3QgZW1haWwgKjwvbGFiZWw+PGlucHV0IGlkPSJvcmRl',
+        'ckNvbnRhY3RFbWFpbCIgdHlwZT0iZW1haWwiIHJlcXVpcmVkIG1heGxlbmd0aD0iMjU0IiBwbGFjZWhvbGRlcj0iY29udGFjdEBjb21wYW55LmNvbSI+PC9k',
+        'aXY+PGRpdiBjbGFzcz0iZmllbGQiPjxsYWJlbCBmb3I9Im9yZGVyUGhvbmUiPkNvbnRhY3QgcGhvbmUgKjwvbGFiZWw+PGlucHV0IGlkPSJvcmRlclBob25l',
+        'IiB0eXBlPSJ0ZWwiIHJlcXVpcmVkIG1heGxlbmd0aD0iNTAiIHBsYWNlaG9sZGVyPSIrMSA1NTUgMDEwIDAwMDAiPjwvZGl2PjxkaXYgY2xhc3M9ImZpZWxk',
+        'Ij48bGFiZWwgZm9yPSJleHBlY3RlZERlbGl2ZXJ5Ij5FeHBlY3RlZCBkZWxpdmVyeSAqPC9sYWJlbD48aW5wdXQgaWQ9ImV4cGVjdGVkRGVsaXZlcnkiIHR5',
+        'cGU9ImRhdGUiIHJlcXVpcmVkPjwvZGl2PjxkaXYgY2xhc3M9ImZpZWxkIGZ1bGwiPjxsYWJlbD5MaW5lIGl0ZW1zICogPHNwYW4gY2xhc3M9Im11dGVkIj4o',
+        'U0tVLCBuYW1lLCBxdWFudGl0eSwgdW5pdCBwcmljZSk8L3NwYW4+PC9sYWJlbD48ZGl2IGlkPSJsaW5lSXRlbXMiIGNsYXNzPSJsaW5lLWl0ZW1zIj48L2Rp',
+        'dj48ZGl2IGNsYXNzPSJmb3JtLWFjdGlvbnMiPjxidXR0b24gaWQ9ImFkZExpbmVJdGVtIiB0eXBlPSJidXR0b24iIGNsYXNzPSJidG4gYnRuLXNlY29uZGFy',
+        'eSBidG4tc20iPisgQWRkIGxpbmUgaXRlbTwvYnV0dG9uPjwvZGl2PjxzcGFuIGNsYXNzPSJoaW50Ij5JdGVtcyBhcmUgc3VibWl0dGVkIGFzIGEgSlNPTiBh',
+        'cnJheSBvZiB7IHNrdSwgcHJvZHVjdF9uYW1lLCBxdWFudGl0eSwgdW5pdF9wcmljZSB9IG9iamVjdHMuPC9zcGFuPjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9',
+        'ImZvcm0tYWN0aW9ucyI+PGJ1dHRvbiBpZD0ib3JkZXJTdWJtaXQiIGNsYXNzPSJidG4gYnRuLXByaW1hcnkiIHR5cGU9InN1Ym1pdCI+Q3JlYXRlIG9yZGVy',
+        'PC9idXR0b24+PC9kaXY+PC9mb3JtPgogICAgICAgICAgPC9kaXY+PGRpdiBjbGFzcz0iY2FyZCI+PGRpdiBjbGFzcz0ic2VjdGlvbi10aXRsZSI+PGRpdj48',
+        'aDM+T3JkZXIgcmVnaXN0ZXI8L2gzPjxzcGFuIGNsYXNzPSJpbmxpbmUtc3RhdHVzIj5DaGFuZ2UgYW4gb3JkZXIgc3RhdHVzIGFuZCBhZGQgYW4gb3B0aW9u',
+        'YWwgbm90ZS48L3NwYW4+PC9kaXY+PC9kaXY+PGRpdiBpZD0ib3JkZXJzVGFibGUiIGNsYXNzPSJlbXB0eSI+Tm8gZGFzaGJvYXJkIGRhdGEgbG9hZGVkLjwv',
+        'ZGl2PjwvZGl2PgogICAgICAgIDwvc2VjdGlvbj4KICAgICAgICA8c2VjdGlvbiBpZD0icGFuZWwtZmVlZGJhY2siIGNsYXNzPSJwYW5lbCI+PGRpdiBjbGFz',
+        'cz0iY2FyZCI+PGRpdiBjbGFzcz0ic2VjdGlvbi10aXRsZSI+PGRpdj48aDM+Q3VzdG9tZXIgZmVlZGJhY2s8L2gzPjxzcGFuIGNsYXNzPSJpbmxpbmUtc3Rh',
+        'dHVzIj5SZXZpZXcgaW5jb21pbmcgbWVzc2FnZXMgYW5kIG1hcmsgdGhlbSByZXNvbHZlZC48L3NwYW4+PC9kaXY+PC9kaXY+PGRpdiBpZD0iZmVlZGJhY2tU',
+        'YWJsZSIgY2xhc3M9ImVtcHR5Ij5ObyBkYXNoYm9hcmQgZGF0YSBsb2FkZWQuPC9kaXY+PC9kaXY+PC9zZWN0aW9uPgogICAgICAgIDxzZWN0aW9uIGlkPSJw',
+        'YW5lbC1yZXBvcnRzIiBjbGFzcz0icGFuZWwiPjxkaXYgY2xhc3M9ImNhcmQiPjxkaXYgY2xhc3M9ImNhcmQtaGVhZCI+PGRpdj48aDM+T3BlcmF0aW9ucyBy',
+        'ZXBvcnRzPC9oMz48cD5Qcm9jdXJlbWVudCwgc2FsZXMsIGludmVudG9yeSBhbmQgZGVsaXZlcnkgZGF0YSByZXR1cm5lZCBieSB0aGUgQVBJLjwvcD48L2Rp',
+        'dj48L2Rpdj48ZGl2IGlkPSJyZXBvcnRzR3JpZCIgY2xhc3M9InJlcG9ydC1ncmlkIj48ZGl2IGNsYXNzPSJlbXB0eSI+Tm8gZGFzaGJvYXJkIGRhdGEgbG9h',
+        'ZGVkLjwvZGl2PjwvZGl2PjwvZGl2Pjwvc2VjdGlvbj4KICAgICAgPC9zZWN0aW9uPgogICAgPC9tYWluPgogICAgPGZvb3Rlcj48c3Bhbj5WRVJUSVggwrcg',
+        'RnJlaWdodCBvcGVyYXRpb25zPC9zcGFuPjxzcGFuPk9wZXJhdGlvbmFsIGRhdGEgYW5kIGVtYWlsIGRlbGl2ZXJ5IHN0YXR1cyBhcmUgc3VwcGxpZWQgYnkg',
+        'dGhlIEFQSS48L3NwYW4+PC9mb290ZXI+CiAgPC9kaXY+CjxzY3JpcHQ+CigoKSA9PiB7CiAgJ3VzZSBzdHJpY3QnOwogIGNvbnN0ICQgPSAoaWQpID0+IGRv',
+        'Y3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsKICBjb25zdCBzdGF0ZSA9IHsgZGFzaGJvYXJkOiBudWxsLCBpbnZlbnRvcnk6IFtdLCBvcmRlcnM6IFtdLCBm',
+        'ZWVkYmFjazogW10sIHJlcG9ydHM6IG51bGwsIGVtYWlsQ29uZmlndXJlZDogbnVsbCB9OwogIGNvbnN0IHNlc3Npb25LZXlOYW1lID0gJ3ZlcnRpeF9vcHNf',
+        'a2V5JzsKICBjb25zdCBzZXNzaW9uRW1haWxOYW1lID0gJ3ZlcnRpeF9vcHNfZW1haWwnOwogIGZ1bmN0aW9uIHNob3dOb3RpY2UoZWwsIG1lc3NhZ2UsIGtp',
+        'bmQ9J2luZm8nKSB7IGVsLnRleHRDb250ZW50ID0gbWVzc2FnZTsgZWwuY2xhc3NOYW1lID0gYG5vdGljZSBzaG93ICR7a2luZH1gOyB9CiAgZnVuY3Rpb24g',
+        'aGlkZU5vdGljZShlbCkgeyBlbC50ZXh0Q29udGVudCA9ICcnOyBlbC5jbGFzc05hbWUgPSAnbm90aWNlJzsgfQogIGZ1bmN0aW9uIHNhZmVUZXh0KHZhbHVl',
+        'LCBmYWxsYmFjaz0n4oCUJykgeyByZXR1cm4gdmFsdWUgPT09IG51bGwgfHwgdmFsdWUgPT09IHVuZGVmaW5lZCB8fCB2YWx1ZSA9PT0gJycgPyBmYWxsYmFj',
+        'ayA6IFN0cmluZyh2YWx1ZSk7IH0KICBmdW5jdGlvbiBlc2NhcGVIdG1sKHZhbHVlKSB7IHJldHVybiBTdHJpbmcodmFsdWUgPz8gJycpLnJlcGxhY2UoL1sm',
+        'PD4iJ10vZywgYyA9PiAoeycmJzonJmFtcDsnLCc8JzonJmx0OycsJz4nOicmZ3Q7JywnIic6JyZxdW90OycsIiciOicmIzM5Oyd9W2NdKSk7IH0KICBmdW5j',
+        'dGlvbiBmb3JtYXREYXRlKHZhbHVlKSB7IGlmICghdmFsdWUpIHJldHVybiAn4oCUJzsgY29uc3QgZCA9IG5ldyBEYXRlKHZhbHVlKTsgcmV0dXJuIE51bWJl',
+        'ci5pc05hTihkLmdldFRpbWUoKSkgPyBTdHJpbmcodmFsdWUpIDogZC50b0xvY2FsZURhdGVTdHJpbmcoKTsgfQogIGZ1bmN0aW9uIGFycmF5T3JFbXB0eSh2',
+        'YWx1ZSkgeyByZXR1cm4gQXJyYXkuaXNBcnJheSh2YWx1ZSkgPyB2YWx1ZSA6IFtdOyB9CiAgZnVuY3Rpb24gaXRlbUlkKGl0ZW0pIHsgcmV0dXJuIGl0ZW0/',
+        'LmlkID8/IGl0ZW0/Ll9pZCA/PyBpdGVtPy5pbnZlbnRvcnlfaWQgPz8gaXRlbT8ub3JkZXJfaWQgPz8gaXRlbT8uZmVlZGJhY2tfaWQgPz8gJyc7IH0KICBh',
+        'c3luYyBmdW5jdGlvbiByZXF1ZXN0KHBhdGgsIG9wdGlvbnM9e30pIHsKICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2gocGF0aCwgb3B0aW9ucyk7',
+        'CiAgICBjb25zdCByYXcgPSBhd2FpdCByZXNwb25zZS50ZXh0KCk7CiAgICBsZXQgZGF0YSA9IG51bGw7CiAgICBpZiAocmF3KSB7IHRyeSB7IGRhdGEgPSBK',
+        'U09OLnBhcnNlKHJhdyk7IH0gY2F0Y2ggeyBkYXRhID0geyBtZXNzYWdlOiByYXcgfTsgfSB9CiAgICBpZiAoIXJlc3BvbnNlLm9rKSB7CiAgICAgIGNvbnN0',
+        'IG1lc3NhZ2UgPSBkYXRhICYmIHR5cGVvZiBkYXRhID09PSAnb2JqZWN0JyA/IChkYXRhLmVycm9yIHx8IGRhdGEubWVzc2FnZSB8fCBkYXRhLmRldGFpbCkg',
+        'OiBudWxsOwogICAgICB0aHJvdyBuZXcgRXJyb3IobWVzc2FnZSA/IFN0cmluZyhtZXNzYWdlKSA6IGBSZXF1ZXN0IGZhaWxlZCAoJHtyZXNwb25zZS5zdGF0',
+        'dXN9ICR7cmVzcG9uc2Uuc3RhdHVzVGV4dH0pJHtyYXcgPyBgOiAke3Jhd31gIDogJyd9YCk7CiAgICB9CiAgICByZXR1cm4gZGF0YTsKICB9CiAgZnVuY3Rp',
+        'b24gYWRtaW5IZWFkZXJzKGpzb249dHJ1ZSkgewogICAgY29uc3Qga2V5ID0gc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbShzZXNzaW9uS2V5TmFtZSk7IGNvbnN0',
+        'IGVtYWlsID0gc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbShzZXNzaW9uRW1haWxOYW1lKTsKICAgIGNvbnN0IGhlYWRlcnMgPSB7IEF1dGhvcml6YXRpb246IGBC',
+        'ZWFyZXIgJHtrZXkgfHwgJyd9YCwgJ1gtQWRtaW4tRW1haWwnOiBlbWFpbCB8fCAnJyB9OwogICAgaWYgKGpzb24pIGhlYWRlcnNbJ0NvbnRlbnQtVHlwZSdd',
+        'ID0gJ2FwcGxpY2F0aW9uL2pzb24nOwogICAgcmV0dXJuIGhlYWRlcnM7CiAgfQogIGFzeW5jIGZ1bmN0aW9uIGFkbWluUmVxdWVzdChwYXRoLCBtZXRob2Q9',
+        'J0dFVCcsIGJvZHkpIHsKICAgIGNvbnN0IG9wdGlvbnMgPSB7IG1ldGhvZCwgaGVhZGVyczogYWRtaW5IZWFkZXJzKG1ldGhvZCAhPT0gJ0dFVCcpIH07CiAg',
+        'ICBpZiAoYm9keSAhPT0gdW5kZWZpbmVkKSBvcHRpb25zLmJvZHkgPSBKU09OLnN0cmluZ2lmeShib2R5KTsKICAgIHJldHVybiByZXF1ZXN0KHBhdGgsIG9w',
+        'dGlvbnMpOwogIH0KICBhc3luYyBmdW5jdGlvbiBjaGVja0hlYWx0aCgpIHsKICAgIGNvbnN0IGRvdCA9ICQoJ2hlYWx0aERvdCcpOyBjb25zdCB0ZXh0ID0g',
+        'JCgnaGVhbHRoVGV4dCcpOwogICAgdHJ5IHsKICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlcXVlc3QoJy9hcGkvb3BzL2hlYWx0aCcsIHsgbWV0aG9kOiAn',
+        'R0VUJyB9KTsKICAgICAgZG90LmNsYXNzTmFtZSA9ICdkb3Qgb2snOwogICAgICB0ZXh0LnRleHRDb250ZW50ID0gYEFQSSBhdmFpbGFibGUke2RhdGE/LnN0',
+        'YXR1cyA/IGAgwrcgJHtkYXRhLnN0YXR1c31gIDogJyd9YDsKICAgICAgaWYgKHR5cGVvZiBkYXRhPy5lbWFpbENvbmZpZ3VyZWQgPT09ICdib29sZWFuJykg',
+        'c2V0RW1haWxDb25maWd1cmVkKGRhdGEuZW1haWxDb25maWd1cmVkKTsKICAgICAgZWxzZSBpZiAodHlwZW9mIGRhdGE/LmVtYWlsX2NvbmZpZ3VyZWQgPT09',
+        'ICdib29sZWFuJykgc2V0RW1haWxDb25maWd1cmVkKGRhdGEuZW1haWxfY29uZmlndXJlZCk7CiAgICAgIGVsc2UgaWYgKHN0YXRlLmVtYWlsQ29uZmlndXJl',
+        'ZCA9PT0gbnVsbCkgJCgnZW1haWxDb25maWdUZXh0JykudGV4dENvbnRlbnQgPSAnQVBJIGhlYWx0aCBpcyBhdmFpbGFibGU7IGVtYWlsIGNvbmZpZ3VyYXRp',
+        'b24gd2FzIG5vdCByZXBvcnRlZC4gRW1haWwgc2VuZGluZyBpcyBub3QgY29uZmlybWVkLic7CiAgICB9IGNhdGNoIChlcnJvcikgewogICAgICBkb3QuY2xh',
+        'c3NOYW1lID0gJ2RvdCBiYWQnOyB0ZXh0LnRleHRDb250ZW50ID0gJ0FQSSB1bmF2YWlsYWJsZSc7CiAgICAgICQoJ2VtYWlsQ29uZmlnVGV4dCcpLnRleHRD',
+        'b250ZW50ID0gYEVtYWlsIGNvbmZpZ3VyYXRpb24gY2Fubm90IGJlIGNoZWNrZWQgd2hpbGUgdGhlIEFQSSBpcyB1bmF2YWlsYWJsZS4gJHtlcnJvci5tZXNz',
+        'YWdlfWA7CiAgICB9CiAgfQogIGZ1bmN0aW9uIHNldEVtYWlsQ29uZmlndXJlZCh2YWx1ZSkgewogICAgc3RhdGUuZW1haWxDb25maWd1cmVkID0gdmFsdWU7',
+        'CiAgICAkKCdlbWFpbENvbmZpZ1RleHQnKS50ZXh0Q29udGVudCA9IHZhbHVlID8gJ0VtYWlsIGNvbmZpZ3VyYXRpb24gaXMgcmVwb3J0ZWQgYXMgY29uZmln',
+        'dXJlZCBieSB0aGUgQVBJLiBUaGlzIGRvZXMgbm90IGNvbmZpcm0gdGhhdCBhbnkgZW1haWwgd2FzIHNlbnQuJyA6ICdFbWFpbCBpcyBub3QgY29uZmlndXJl',
+        'ZCBhY2NvcmRpbmcgdG8gdGhlIEFQSS4gRmVlZGJhY2sgYW5kIG9wZXJhdGlvbnMgcmVjb3JkcyBtYXkgc3RpbGwgYmUgc3RvcmVkOyBlbWFpbCBoYXMgbm90',
+        'IGJlZW4gc2VudCBvciBjb25maXJtZWQuJzsKICB9CiAgZnVuY3Rpb24gdXBkYXRlRGFzaGJvYXJkVmlzaWJpbGl0eSgpIHsKICAgIGNvbnN0IGxvZ2dlZElu',
+        'ID0gISEoc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbShzZXNzaW9uS2V5TmFtZSkgJiYgc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbShzZXNzaW9uRW1haWxOYW1lKSk7',
+        'CiAgICAkKCdkYXNoYm9hcmQnKS5jbGFzc0xpc3QudG9nZ2xlKCdhY3RpdmUnLCBsb2dnZWRJbik7CiAgICAkKCdsb2dvdXRCdG4nKS5jbGFzc0xpc3QudG9n',
+        'Z2xlKCdoaWRkZW4nLCAhbG9nZ2VkSW4pOwogICAgaWYgKGxvZ2dlZEluKSB7CiAgICAgICQoJ2FkbWluRW1haWwnKS52YWx1ZSA9IHNlc3Npb25TdG9yYWdl',
+        'LmdldEl0ZW0oc2Vzc2lvbkVtYWlsTmFtZSkgfHwgJyc7CiAgICAgICQoJ29wc0tleScpLnZhbHVlID0gc2Vzc2lvblN0b3JhZ2UuZ2V0SXRlbShzZXNzaW9u',
+        'S2V5TmFtZSkgfHwgJyc7CiAgICB9CiAgfQogIGZ1bmN0aW9uIGFjdGl2YXRlVGFiKHRhYikgewogICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnRh',
+        'YicpLmZvckVhY2goYnRuID0+IHsgY29uc3QgYWN0aXZlID0gYnRuLmRhdGFzZXQudGFiID09PSB0YWI7IGJ0bi5jbGFzc0xpc3QudG9nZ2xlKCdhY3RpdmUn',
+        'LCBhY3RpdmUpOyBidG4uc2V0QXR0cmlidXRlKCdhcmlhLXNlbGVjdGVkJywgU3RyaW5nKGFjdGl2ZSkpOyB9KTsKICAgIGRvY3VtZW50LnF1ZXJ5U2VsZWN0',
+        'b3JBbGwoJy5wYW5lbCcpLmZvckVhY2gocGFuZWwgPT4gcGFuZWwuY2xhc3NMaXN0LnRvZ2dsZSgnYWN0aXZlJywgcGFuZWwuaWQgPT09IGBwYW5lbC0ke3Rh',
+        'Yn1gKSk7CiAgfQogIGFzeW5jIGZ1bmN0aW9uIGxvYWREYXNoYm9hcmQoKSB7CiAgICBoaWRlTm90aWNlKCQoJ2Rhc2hib2FyZE5vdGljZScpKTsKICAgICQo',
+        'J3JlZnJlc2hCdG4nKS5kaXNhYmxlZCA9IHRydWU7ICQoJ3JlZnJlc2hCdG4nKS50ZXh0Q29udGVudCA9ICdMb2FkaW5n4oCmJzsKICAgIHRyeSB7CiAgICAg',
+        'IGNvbnN0IGRhdGEgPSBhd2FpdCBhZG1pblJlcXVlc3QoJy9hcGkvb3BzL2FkbWluL2Rhc2hib2FyZCcsICdHRVQnKTsKICAgICAgc3RhdGUuZGFzaGJvYXJk',
+        'ID0gZGF0YSAmJiB0eXBlb2YgZGF0YSA9PT0gJ29iamVjdCcgPyBkYXRhIDoge307CiAgICAgIHN0YXRlLmludmVudG9yeSA9IGFycmF5T3JFbXB0eShzdGF0',
+        'ZS5kYXNoYm9hcmQuaW52ZW50b3J5KTsKICAgICAgc3RhdGUub3JkZXJzID0gYXJyYXlPckVtcHR5KHN0YXRlLmRhc2hib2FyZC5vcmRlcnMpOwogICAgICBz',
+        'dGF0ZS5mZWVkYmFjayA9IGFycmF5T3JFbXB0eShzdGF0ZS5kYXNoYm9hcmQuZmVlZGJhY2spOwogICAgICBzdGF0ZS5yZXBvcnRzID0gc3RhdGUuZGFzaGJv',
+        'YXJkLnJlcG9ydHMgPz8gbnVsbDsKICAgICAgaWYgKHR5cGVvZiBzdGF0ZS5kYXNoYm9hcmQuZW1haWxDb25maWd1cmVkID09PSAnYm9vbGVhbicpIHNldEVt',
+        'YWlsQ29uZmlndXJlZChzdGF0ZS5kYXNoYm9hcmQuZW1haWxDb25maWd1cmVkKTsKICAgICAgcmVuZGVyRGFzaGJvYXJkKCk7CiAgICB9IGNhdGNoIChlcnJv',
+        'cikgewogICAgICBzaG93Tm90aWNlKCQoJ2Rhc2hib2FyZE5vdGljZScpLCBgQ291bGQgbm90IGxvYWQgZGFzaGJvYXJkIGRhdGE6ICR7ZXJyb3IubWVzc2Fn',
+        'ZX1gLCAnZXJyb3InKTsKICAgICAgaWYgKC80MDF8NDAzfHVuYXV0aG9yaVtzel1lZHxmb3JiaWRkZW4vaS50ZXN0KGVycm9yLm1lc3NhZ2UpKSBsb2dvdXQo',
+        'ZmFsc2UpOwogICAgfSBmaW5hbGx5IHsgJCgncmVmcmVzaEJ0bicpLmRpc2FibGVkID0gZmFsc2U7ICQoJ3JlZnJlc2hCdG4nKS50ZXh0Q29udGVudCA9ICdS',
+        'ZWZyZXNoIGRhdGEnOyB9CiAgfQogIGZ1bmN0aW9uIHJlbmRlckRhc2hib2FyZCgpIHsKICAgIGNvbnN0IGxvd0NvdW50ID0gc3RhdGUuaW52ZW50b3J5LmZp',
+        'bHRlcih4ID0+IE51bWJlcih4LnF1YW50aXR5X29uX2hhbmQpIDw9IE51bWJlcih4Lmxvd19zdG9ja190aHJlc2hvbGQpKS5sZW5ndGg7CiAgICAkKCdtZXRy',
+        'aWNJbnZlbnRvcnknKS50ZXh0Q29udGVudCA9IFN0cmluZyhzdGF0ZS5pbnZlbnRvcnkubGVuZ3RoKTsKICAgICQoJ21ldHJpY0xvd1N0b2NrJykudGV4dENv',
+        'bnRlbnQgPSBTdHJpbmcobG93Q291bnQpOwogICAgJCgnbWV0cmljT3JkZXJzJykudGV4dENvbnRlbnQgPSBTdHJpbmcoc3RhdGUub3JkZXJzLmxlbmd0aCk7',
+        'CiAgICAkKCdtZXRyaWNGZWVkYmFjaycpLnRleHRDb250ZW50ID0gU3RyaW5nKHN0YXRlLmZlZWRiYWNrLmxlbmd0aCk7CiAgICAkKCdvdmVydmlld0ludmVu',
+        'dG9yeScpLmlubmVySFRNTCA9IHN0YXRlLmludmVudG9yeS5sZW5ndGggPyBpbnZlbnRvcnlUYWJsZU1hcmt1cChzdGF0ZS5pbnZlbnRvcnkuc2xpY2UoMCw1',
+        'KSwgZmFsc2UpIDogJzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBpbnZlbnRvcnkgcmVjb3JkcyByZXR1cm5lZCBieSB0aGUgQVBJLjwvZGl2Pic7CiAgICAkKCdp',
+        'bnZlbnRvcnlUYWJsZScpLmlubmVySFRNTCA9IHN0YXRlLmludmVudG9yeS5sZW5ndGggPyBpbnZlbnRvcnlUYWJsZU1hcmt1cChzdGF0ZS5pbnZlbnRvcnks',
+        'IHRydWUpIDogJzxkaXYgY2xhc3M9ImVtcHR5Ij5ObyBpbnZlbnRvcnkgcmVjb3JkcyByZXR1cm5lZCBieSB0aGUgQVBJLjwvZGl2Pic7CiAgICAkKCdvdmVy',
+        'dmlld09yZGVycycpLmlubmVySFRNTCA9IHN0YXRlLm9yZGVycy5sZW5ndGggPyBvcmRlcnNUYWJsZU1hcmt1cChzdGF0ZS5vcmRlcnMuc2xpY2UoMCw1KSkg',
+        'OiAnPGRpdiBjbGFzcz0iZW1wdHkiPk5vIG9yZGVyIHJlY29yZHMgcmV0dXJuZWQgYnkgdGhlIEFQSS48L2Rpdj4nOwogICAgJCgnb3JkZXJzVGFibGUnKS5p',
+        'bm5lckhUTUwgPSBzdGF0ZS5vcmRlcnMubGVuZ3RoID8gb3JkZXJzVGFibGVNYXJrdXAoc3RhdGUub3JkZXJzKSA6ICc8ZGl2IGNsYXNzPSJlbXB0eSI+Tm8g',
+        'b3JkZXIgcmVjb3JkcyByZXR1cm5lZCBieSB0aGUgQVBJLjwvZGl2Pic7CiAgICAkKCdmZWVkYmFja1RhYmxlJykuaW5uZXJIVE1MID0gc3RhdGUuZmVlZGJh',
+        'Y2subGVuZ3RoID8gZmVlZGJhY2tUYWJsZU1hcmt1cChzdGF0ZS5mZWVkYmFjaykgOiAnPGRpdiBjbGFzcz0iZW1wdHkiPk5vIGZlZWRiYWNrIHJlY29yZHMg',
+        'cmV0dXJuZWQgYnkgdGhlIEFQSS48L2Rpdj4nOwogICAgJCgncmVwb3J0c0dyaWQnKS5pbm5lckhUTUwgPSByZXBvcnRzTWFya3VwKHN0YXRlLnJlcG9ydHMp',
+        'OwogIH0KICBmdW5jdGlvbiBpbnZlbnRvcnlUYWJsZU1hcmt1cChpdGVtcywgYWxsb3dFZGl0KSB7CiAgICByZXR1cm4gYDxkaXYgY2xhc3M9InRhYmxlLXdy',
+        'YXAiPjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5TS1UgLyBpdGVtPC90aD48dGg+UXVhbnRpdHk8L3RoPjx0aD5UaHJlc2hvbGQ8L3RoPjx0aD5TdG9jayBzdGF0',
+        'dXM8L3RoPiR7YWxsb3dFZGl0Pyc8dGg+QWN0aW9uPC90aD4nOicnfTwvdHI+PC90aGVhZD48dGJvZHk+JHtpdGVtcy5tYXAoaXRlbSA9PiB7CiAgICAgIGNv',
+        'bnN0IHEgPSBOdW1iZXIoaXRlbS5xdWFudGl0eV9vbl9oYW5kKTsgY29uc3QgdGhyZXNob2xkID0gTnVtYmVyKGl0ZW0ubG93X3N0b2NrX3RocmVzaG9sZCk7',
+        'IGNvbnN0IGxvdyA9IE51bWJlci5pc0Zpbml0ZShxKSAmJiBOdW1iZXIuaXNGaW5pdGUodGhyZXNob2xkKSAmJiBxIDw9IHRocmVzaG9sZDsKICAgICAgY29u',
+        'c3QgaWQgPSBpdGVtSWQoaXRlbSk7CiAgICAgIHJldHVybiBgPHRyPjx0ZD48c3Ryb25nPiR7ZXNjYXBlSHRtbChzYWZlVGV4dChpdGVtLnNrdSkpfTwvc3Ry',
+        'b25nPjxzbWFsbD4ke2VzY2FwZUh0bWwoc2FmZVRleHQoaXRlbS5uYW1lKSl9JHtpdGVtLmNhdGVnb3J5ID8gYCDCtyAke2VzY2FwZUh0bWwoaXRlbS5jYXRl',
+        'Z29yeSl9YCA6ICcnfTwvc21hbGw+PC90ZD48dGQ+JHtlc2NhcGVIdG1sKHNhZmVUZXh0KGl0ZW0ucXVhbnRpdHlfb25faGFuZCkpfTwvdGQ+PHRkPiR7ZXNj',
+        'YXBlSHRtbChzYWZlVGV4dChpdGVtLmxvd19zdG9ja190aHJlc2hvbGQpKX08L3RkPjx0ZD48c3BhbiBjbGFzcz0iYmFkZ2UgJHtsb3c/J2xvdyc6J2dvb2Qn',
+        'fSI+JHtsb3c/J0xvdyBzdG9jayc6J0luIHJhbmdlJ308L3NwYW4+PC90ZD4ke2FsbG93RWRpdD9gPHRkPiR7aWQhPT0nJz9gPGJ1dHRvbiB0eXBlPSJidXR0',
+        'b24iIGNsYXNzPSJidG4gYnRuLXNlY29uZGFyeSBidG4tc20gZWRpdC1pbnZlbnRvcnkiIGRhdGEtaWQ9IiR7ZXNjYXBlSHRtbChpZCl9Ij5VcGRhdGU8L2J1',
+        'dHRvbj5gOic8c3BhbiBjbGFzcz0ibXV0ZWQiPklEIHVuYXZhaWxhYmxlPC9zcGFuPid9PC90ZD5gOicnfTwvdHI+YDsKICAgIH0pLmpvaW4oJycpfTwvdGJv',
+        'ZHk+PC90YWJsZT48L2Rpdj5gOwogIH0KICBmdW5jdGlvbiBvcmRlcnNUYWJsZU1hcmt1cChpdGVtcykgewogICAgcmV0dXJuIGA8ZGl2IGNsYXNzPSJ0YWJs',
+        'ZS13cmFwIj48dGFibGU+PHRoZWFkPjx0cj48dGg+T3JkZXI8L3RoPjx0aD5UeXBlIC8gY29tcGFueTwvdGg+PHRoPkRlbGl2ZXJ5PC90aD48dGg+U3RhdHVz',
+        'PC90aD48dGg+VXBkYXRlIHN0YXR1czwvdGg+PC90cj48L3RoZWFkPjx0Ym9keT4ke2l0ZW1zLm1hcChvcmRlciA9PiB7CiAgICAgIGNvbnN0IGlkID0gaXRl',
+        'bUlkKG9yZGVyKTsgY29uc3Qgc3RhdHVzID0gc2FmZVRleHQob3JkZXIuc3RhdHVzLCAncGVuZGluZycpOwogICAgICBjb25zdCB0cmFuc2l0aW9ucyA9IG9y',
+        'ZGVyLm9yZGVyX3R5cGUgPT09ICdwcm9jdXJlbWVudCcgPyB7cGxhY2VkOlsnY29uZmlybWVkJywnY2FuY2VsbGVkJ10sY29uZmlybWVkOlsnaW5fdHJhbnNp',
+        'dCcsJ2NhbmNlbGxlZCddLGluX3RyYW5zaXQ6WydyZWNlaXZlZCcsJ2NhbmNlbGxlZCddfSA6IHtwbGFjZWQ6Wydjb25maXJtZWQnLCdjYW5jZWxsZWQnXSxj',
+        'b25maXJtZWQ6WydwYWNrZWQnLCdjYW5jZWxsZWQnXSxwYWNrZWQ6Wydpbl90cmFuc2l0JywnY2FuY2VsbGVkJ10saW5fdHJhbnNpdDpbJ2RlbGl2ZXJlZCdd',
+        'fTsgY29uc3Qgb3B0aW9ucyA9IEFycmF5LmZyb20obmV3IFNldChbc3RhdHVzLC4uLih0cmFuc2l0aW9uc1tzdGF0dXNdIHx8IFtdKV0pKTsKICAgICAgcmV0',
+        'dXJuIGA8dHI+PHRkPjxzdHJvbmc+JHtlc2NhcGVIdG1sKHNhZmVUZXh0KG9yZGVyLm9yZGVyX251bWJlciB8fCBvcmRlci5yZWZlcmVuY2UgfHwgb3JkZXIu',
+        'aWQgfHwgb3JkZXIuX2lkKSl9PC9zdHJvbmc+PHNtYWxsPiR7ZXNjYXBlSHRtbChzYWZlVGV4dChvcmRlci5jb250YWN0X2VtYWlsKSl9PC9zbWFsbD48L3Rk',
+        'Pjx0ZD4ke2VzY2FwZUh0bWwoc2FmZVRleHQob3JkZXIub3JkZXJfdHlwZSkpfTxzbWFsbD4ke2VzY2FwZUh0bWwoc2FmZVRleHQob3JkZXIuY29tcGFueV9u',
+        'YW1lKSl9PC9zbWFsbD48L3RkPjx0ZD4ke2VzY2FwZUh0bWwoZm9ybWF0RGF0ZShvcmRlci5leHBlY3RlZF9kZWxpdmVyeSkpfTwvdGQ+PHRkPjxzcGFuIGNs',
+        'YXNzPSJiYWRnZSI+JHtlc2NhcGVIdG1sKHN0YXR1cyl9PC9zcGFuPjwvdGQ+PHRkPiR7aWQhPT0nJz9gPGRpdiBjbGFzcz0ib3JkZXItY29udHJvbHMiPjxz',
+        'ZWxlY3QgY2xhc3M9Im9yZGVyLXN0YXR1cyIgYXJpYS1sYWJlbD0iU3RhdHVzIGZvciBvcmRlciAke2VzY2FwZUh0bWwoaWQpfSI+JHtBcnJheS5mcm9tKG5l',
+        'dyBTZXQoWy4uLm9wdGlvbnMsc3RhdHVzXSkpLm1hcCh2PT5gPG9wdGlvbiB2YWx1ZT0iJHtlc2NhcGVIdG1sKHYpfSIgJHtTdHJpbmcodik9PT1TdHJpbmco',
+        'c3RhdHVzKT8nc2VsZWN0ZWQnOicnfT4ke2VzY2FwZUh0bWwodil9PC9vcHRpb24+YCkuam9pbignJyl9PC9zZWxlY3Q+PGlucHV0IGNsYXNzPSJvcmRlci1u',
+        'b3RlIiBhcmlhLWxhYmVsPSJOb3RlIGZvciBvcmRlciAke2VzY2FwZUh0bWwoaWQpfSIgcGxhY2Vob2xkZXI9Ik9wdGlvbmFsIG5vdGUiPjxidXR0b24gY2xh',
+        'c3M9ImJ0biBidG4tc2Vjb25kYXJ5IGJ0bi1zbSBzYXZlLW9yZGVyLXN0YXR1cyIgZGF0YS1pZD0iJHtlc2NhcGVIdG1sKGlkKX0iIHR5cGU9ImJ1dHRvbiI+',
+        'U2F2ZTwvYnV0dG9uPjwvZGl2PmA6JzxzcGFuIGNsYXNzPSJtdXRlZCI+SUQgdW5hdmFpbGFibGU8L3NwYW4+J308L3RkPjwvdHI+YDsKICAgIH0pLmpvaW4o',
+        'JycpfTwvdGJvZHk+PC90YWJsZT48L2Rpdj5gOwogIH0KICBmdW5jdGlvbiBmZWVkYmFja1RhYmxlTWFya3VwKGl0ZW1zKSB7CiAgICByZXR1cm4gYDxkaXYg',
+        'Y2xhc3M9InRhYmxlLXdyYXAiPjx0YWJsZT48dGhlYWQ+PHRyPjx0aD5DdXN0b21lcjwvdGg+PHRoPlJhdGluZzwvdGg+PHRoPkNhdGVnb3J5IC8gbWVzc2Fn',
+        'ZTwvdGg+PHRoPk9yZGVyPC90aD48dGg+U3RhdHVzPC90aD48dGg+UmV2aWV3IGNvbnRyb2w8L3RoPjwvdHI+PC90aGVhZD48dGJvZHk+JHtpdGVtcy5tYXAo',
+        'aXRlbSA9PiB7CiAgICAgIGNvbnN0IGlkID0gaXRlbUlkKGl0ZW0pOyBjb25zdCBzdGF0dXMgPSBTdHJpbmcoaXRlbS5zdGF0dXMgfHwgJ25ldycpOwogICAg',
+        'ICByZXR1cm4gYDx0cj48dGQ+PHN0cm9uZz4ke2VzY2FwZUh0bWwoc2FmZVRleHQoaXRlbS5jdXN0b21lcl9uYW1lIHx8IGl0ZW0ubmFtZSkpfTwvc3Ryb25n',
+        'PjxzbWFsbD4ke2VzY2FwZUh0bWwoc2FmZVRleHQoaXRlbS5lbWFpbCkpfTwvc21hbGw+PC90ZD48dGQ+JHtlc2NhcGVIdG1sKHNhZmVUZXh0KGl0ZW0ucmF0',
+        'aW5nKSl9IC8gNTwvdGQ+PHRkPjxzcGFuIGNsYXNzPSJiYWRnZSI+JHtlc2NhcGVIdG1sKHNhZmVUZXh0KGl0ZW0uZmVlZGJhY2tfdHlwZSB8fCBpdGVtLmNh',
+        'dGVnb3J5KSl9PC9zcGFuPjxzbWFsbD4ke2VzY2FwZUh0bWwoc2FmZVRleHQoaXRlbS5tZXNzYWdlKSl9PC9zbWFsbD48L3RkPjx0ZD4ke2VzY2FwZUh0bWwo',
+        'c2FmZVRleHQoaXRlbS5vcmRlcl9yZWZlcmVuY2UpKX08L3RkPjx0ZD48c3BhbiBjbGFzcz0iYmFkZ2UiPiR7ZXNjYXBlSHRtbChzdGF0dXMpfTwvc3Bhbj48',
+        'L3RkPjx0ZD4ke2lkIT09Jyc/YDxkaXYgY2xhc3M9ImZlZWRiYWNrLWNvbnRyb2xzIj48YnV0dG9uIGNsYXNzPSJidG4gYnRuLXNlY29uZGFyeSBidG4tc20g',
+        'ZmVlZGJhY2stc3RhdHVzIiBkYXRhLWlkPSIke2VzY2FwZUh0bWwoaWQpfSIgZGF0YS1zdGF0dXM9InJldmlld2VkIiB0eXBlPSJidXR0b24iPk1hcmsgcmV2',
+        'aWV3ZWQ8L2J1dHRvbj48YnV0dG9uIGNsYXNzPSJidG4gYnRuLXNlY29uZGFyeSBidG4tc20gZmVlZGJhY2stc3RhdHVzIiBkYXRhLWlkPSIke2VzY2FwZUh0',
+        'bWwoaWQpfSIgZGF0YS1zdGF0dXM9InJlc29sdmVkIiB0eXBlPSJidXR0b24iPlJlc29sdmU8L2J1dHRvbj48L2Rpdj5gOic8c3BhbiBjbGFzcz0ibXV0ZWQi',
+        'PklEIHVuYXZhaWxhYmxlPC9zcGFuPid9PC90ZD48L3RyPmA7CiAgICB9KS5qb2luKCcnKX08L3Rib2R5PjwvdGFibGU+PC9kaXY+YDsKICB9CiAgZnVuY3Rp',
+        'b24gcmVwb3J0c01hcmt1cChyZXBvcnRzKSB7CiAgICBpZiAocmVwb3J0cyA9PT0gbnVsbCB8fCByZXBvcnRzID09PSB1bmRlZmluZWQpIHJldHVybiAnPGRp',
+        'diBjbGFzcz0iZW1wdHkiPk5vIHJlcG9ydHMgb2JqZWN0IHJldHVybmVkIGJ5IHRoZSBBUEkuPC9kaXY+JzsKICAgIGNvbnN0IGtleXMgPSBbWydwcm9jdXJl',
+        'bWVudCcsJ1Byb2N1cmVtZW50J10sWydzYWxlcycsJ1NhbGVzJ10sWydpbnZlbnRvcnknLCdJbnZlbnRvcnknXSxbJ2RlbGl2ZXJ5JywnRGVsaXZlcnknXV07',
+        'CiAgICByZXR1cm4ga2V5cy5tYXAoKFtrZXksbGFiZWxdKSA9PiB7CiAgICAgIGNvbnN0IHZhbHVlID0gcmVwb3J0cyAmJiB0eXBlb2YgcmVwb3J0cyA9PT0g',
+        'J29iamVjdCcgPyByZXBvcnRzW2tleV0gOiB1bmRlZmluZWQ7CiAgICAgIHJldHVybiBgPGRpdiBjbGFzcz0icmVwb3J0LWJveCI+PGgzPiR7bGFiZWx9PC9o',
+        'Mz4ke3ZhbHVlID09PSB1bmRlZmluZWQgPyAnPGRpdiBjbGFzcz0ibXV0ZWQiPk5vIHJlcG9ydCBkYXRhIHJldHVybmVkLjwvZGl2PicgOiBgPHByZT4ke2Vz',
+        'Y2FwZUh0bWwoSlNPTi5zdHJpbmdpZnkodmFsdWUsbnVsbCwyKSl9PC9wcmU+YH08L2Rpdj5gOwogICAgfSkuam9pbignJyk7CiAgfQogIGZ1bmN0aW9uIHJl',
+        'c2V0SW52ZW50b3J5Rm9ybSgpIHsKICAgICQoJ2ludmVudG9yeUZvcm0nKS5yZXNldCgpOyAkKCdpbnZlbnRvcnlJZCcpLnZhbHVlPScnOyAkKCdpbnZlbnRv',
+        'cnlGb3JtVGl0bGUnKS50ZXh0Q29udGVudD0nQ3JlYXRlIGludmVudG9yeSBpdGVtJzsgJCgnaW52ZW50b3J5U3VibWl0JykudGV4dENvbnRlbnQ9J0NyZWF0',
+        'ZSBpdGVtJzsgJCgnY2FuY2VsSW52ZW50b3J5RWRpdCcpLmNsYXNzTGlzdC5hZGQoJ2hpZGRlbicpOyBoaWRlTm90aWNlKCQoJ2ludmVudG9yeU5vdGljZScp',
+        'KTsKICB9CiAgZnVuY3Rpb24gYWRkTGluZUl0ZW0odmFsdWVzPXt9KSB7CiAgICBjb25zdCByb3cgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdkaXYnKTsg',
+        'cm93LmNsYXNzTmFtZT0nbGluZS1pdGVtJzsKICAgIHJvdy5pbm5lckhUTUwgPSAnPGlucHV0IGNsYXNzPSJsaW5lLXNrdSIgcmVxdWlyZWQgbWF4bGVuZ3Ro',
+        'PSIxMDAiIGFyaWEtbGFiZWw9Ikl0ZW0gU0tVIiBwbGFjZWhvbGRlcj0iU0tVIj48aW5wdXQgY2xhc3M9ImxpbmUtbmFtZSIgcmVxdWlyZWQgbWF4bGVuZ3Ro',
+        'PSIxODAiIGFyaWEtbGFiZWw9Ikl0ZW0gbmFtZSIgcGxhY2Vob2xkZXI9Ikl0ZW0gbmFtZSI+PGlucHV0IGNsYXNzPSJsaW5lLXF1YW50aXR5IiByZXF1aXJl',
+        'ZCB0eXBlPSJudW1iZXIiIG1pbj0iMSIgc3RlcD0iMSIgYXJpYS1sYWJlbD0iUXVhbnRpdHkiIHBsYWNlaG9sZGVyPSJRdHkiPjxpbnB1dCBjbGFzcz0ibGlu',
+        'ZS1wcmljZSIgcmVxdWlyZWQgdHlwZT0ibnVtYmVyIiBtaW49IjAiIHN0ZXA9IjAuMDEiIGFyaWEtbGFiZWw9IlVuaXQgcHJpY2UiIHBsYWNlaG9sZGVyPSJV',
+        'bml0IHByaWNlIj48YnV0dG9uIGNsYXNzPSJyZW1vdmUtbGluZSIgdHlwZT0iYnV0dG9uIiBhcmlhLWxhYmVsPSJSZW1vdmUgbGluZSBpdGVtIj7DlzwvYnV0',
+        'dG9uPic7CiAgICByb3cucXVlcnlTZWxlY3RvcignLmxpbmUtc2t1JykudmFsdWU9dmFsdWVzLnNrdXx8Jyc7IHJvdy5xdWVyeVNlbGVjdG9yKCcubGluZS1u',
+        'YW1lJykudmFsdWU9dmFsdWVzLnByb2R1Y3RfbmFtZXx8dmFsdWVzLm5hbWV8fCcnOyByb3cucXVlcnlTZWxlY3RvcignLmxpbmUtcXVhbnRpdHknKS52YWx1',
+        'ZT12YWx1ZXMucXVhbnRpdHk/PycnOyByb3cucXVlcnlTZWxlY3RvcignLmxpbmUtcHJpY2UnKS52YWx1ZT12YWx1ZXMudW5pdF9wcmljZT8/Jyc7CiAgICBy',
+        'b3cucXVlcnlTZWxlY3RvcignLnJlbW92ZS1saW5lJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT57IGlmICgkKCdsaW5lSXRlbXMnKS5jaGlsZHJl',
+        'bi5sZW5ndGg+MSkgcm93LnJlbW92ZSgpOyBlbHNlIHJvdy5xdWVyeVNlbGVjdG9yQWxsKCdpbnB1dCcpLmZvckVhY2goeD0+eC52YWx1ZT0nJyk7IH0pOwog',
+        'ICAgJCgnbGluZUl0ZW1zJykuYXBwZW5kQ2hpbGQocm93KTsKICB9CiAgZnVuY3Rpb24gbG9nb3V0KGNsZWFyTm90aWNlPXRydWUpIHsKICAgIHNlc3Npb25T',
+        'dG9yYWdlLnJlbW92ZUl0ZW0oc2Vzc2lvbktleU5hbWUpOyBzZXNzaW9uU3RvcmFnZS5yZW1vdmVJdGVtKHNlc3Npb25FbWFpbE5hbWUpOyAkKCdvcHNLZXkn',
+        'KS52YWx1ZT0nJzsgJCgnbG9naW5Gb3JtJykucmVzZXQoKTsgJCgnZGFzaGJvYXJkJykuY2xhc3NMaXN0LnJlbW92ZSgnYWN0aXZlJyk7ICQoJ2xvZ291dEJ0',
+        'bicpLmNsYXNzTGlzdC5hZGQoJ2hpZGRlbicpOwogICAgaWYgKGNsZWFyTm90aWNlKSBzaG93Tm90aWNlKCQoJ2xvZ2luTm90aWNlJyksJ1lvdSBoYXZlIGJl',
+        'ZW4gbG9nZ2VkIG91dC4gVGhlIG9wZXJhdGlvbnMga2V5IHdhcyBjbGVhcmVkIGZyb20gdGhpcyB0YWIuJywnc3VjY2VzcycpOwogIH0KCiAgJCgncHVibGlj',
+        'RmVlZGJhY2tGb3JtJykuYWRkRXZlbnRMaXN0ZW5lcignc3VibWl0JywgYXN5bmMgZXZlbnQgPT4gewogICAgZXZlbnQucHJldmVudERlZmF1bHQoKTsgaGlk',
+        'ZU5vdGljZSgkKCdmZWVkYmFja05vdGljZScpKTsKICAgIGNvbnN0IGJ1dHRvbj0kKCdmZWVkYmFja1N1Ym1pdCcpOyBidXR0b24uZGlzYWJsZWQ9dHJ1ZTsg',
+        'YnV0dG9uLnRleHRDb250ZW50PSdTdWJtaXR0aW5n4oCmJzsKICAgIGNvbnN0IGZvcm09bmV3IEZvcm1EYXRhKGV2ZW50LmN1cnJlbnRUYXJnZXQpOwogICAg',
+        'Y29uc3QgcGF5bG9hZD17IGN1c3RvbWVyX25hbWU6U3RyaW5nKGZvcm0uZ2V0KCdjdXN0b21lcl9uYW1lJyl8fCcnKS50cmltKCksIGVtYWlsOlN0cmluZyhm',
+        'b3JtLmdldCgnZW1haWwnKXx8JycpLnRyaW0oKSwgb3JkZXJfcmVmZXJlbmNlOlN0cmluZyhmb3JtLmdldCgnb3JkZXJfcmVmZXJlbmNlJyl8fCcnKS50cmlt',
+        'KCksIHJhdGluZzpOdW1iZXIoZm9ybS5nZXQoJ3JhdGluZycpKSwgZmVlZGJhY2tfdHlwZTpTdHJpbmcoZm9ybS5nZXQoJ2ZlZWRiYWNrX3R5cGUnKXx8Jycp',
+        'LCBtZXNzYWdlOlN0cmluZyhmb3JtLmdldCgnbWVzc2FnZScpfHwnJykudHJpbSgpIH07CiAgICB0cnkgeyBhd2FpdCByZXF1ZXN0KCcvYXBpL29wcy9wdWJs',
+        'aWMvZmVlZGJhY2snLHttZXRob2Q6J1BPU1QnLGhlYWRlcnM6eydDb250ZW50LVR5cGUnOidhcHBsaWNhdGlvbi9qc29uJ30sYm9keTpKU09OLnN0cmluZ2lm',
+        'eShwYXlsb2FkKX0pOyBldmVudC5jdXJyZW50VGFyZ2V0LnJlc2V0KCk7IHNob3dOb3RpY2UoJCgnZmVlZGJhY2tOb3RpY2UnKSwnRmVlZGJhY2sgd2FzIGFj',
+        'Y2VwdGVkIGJ5IHRoZSBBUEkuIEVtYWlsIGRlbGl2ZXJ5IGlzIG5vdCBjb25maXJtZWQuJywnc3VjY2VzcycpOyB9CiAgICBjYXRjaChlcnJvcil7IHNob3dO',
+        'b3RpY2UoJCgnZmVlZGJhY2tOb3RpY2UnKSxgRmVlZGJhY2sgY291bGQgbm90IGJlIHN1Ym1pdHRlZDogJHtlcnJvci5tZXNzYWdlfWAsJ2Vycm9yJyk7IH0K',
+        'ICAgIGZpbmFsbHkgeyBidXR0b24uZGlzYWJsZWQ9ZmFsc2U7IGJ1dHRvbi50ZXh0Q29udGVudD0nU3VibWl0IGZlZWRiYWNrJzsgfQogIH0pOwogICQoJ3Rv',
+        'Z2dsZUtleScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywoKT0+eyBjb25zdCBpbnB1dD0kKCdvcHNLZXknKTsgY29uc3Qgc2hvdz1pbnB1dC50eXBlPT09',
+        'J3Bhc3N3b3JkJzsgaW5wdXQudHlwZT1zaG93Pyd0ZXh0JzoncGFzc3dvcmQnOyAkKCd0b2dnbGVLZXknKS50ZXh0Q29udGVudD1zaG93PydIaWRlJzonU2hv',
+        'dyc7ICQoJ3RvZ2dsZUtleScpLnNldEF0dHJpYnV0ZSgnYXJpYS1sYWJlbCcsc2hvdz8nSGlkZSBvcGVyYXRpb25zIGtleSc6J1Nob3cgb3BlcmF0aW9ucyBr',
+        'ZXknKTsgfSk7CiAgJCgnbG9naW5Gb3JtJykuYWRkRXZlbnRMaXN0ZW5lcignc3VibWl0Jyxhc3luYyBldmVudD0+ewogICAgZXZlbnQucHJldmVudERlZmF1',
+        'bHQoKTsgaGlkZU5vdGljZSgkKCdsb2dpbk5vdGljZScpKTsgY29uc3QgZW1haWw9JCgnYWRtaW5FbWFpbCcpLnZhbHVlLnRyaW0oKTsgY29uc3Qga2V5PSQo',
+        'J29wc0tleScpLnZhbHVlOwogICAgY29uc3QgYnV0dG9uPSQoJ2xvZ2luQnRuJyk7IGJ1dHRvbi5kaXNhYmxlZD10cnVlOyBidXR0b24udGV4dENvbnRlbnQ9',
+        'J1ZhbGlkYXRpbmfigKYnOwogICAgdHJ5IHsKICAgICAgYXdhaXQgcmVxdWVzdCgnL2FwaS9vcHMvYWRtaW4vc2Vzc2lvbicse21ldGhvZDonUE9TVCcsaGVh',
+        'ZGVyczp7J0NvbnRlbnQtVHlwZSc6J2FwcGxpY2F0aW9uL2pzb24nfSxib2R5OkpTT04uc3RyaW5naWZ5KHtlbWFpbCxrZXl9KX0pOwogICAgICBzZXNzaW9u',
+        'U3RvcmFnZS5zZXRJdGVtKHNlc3Npb25LZXlOYW1lLGtleSk7IHNlc3Npb25TdG9yYWdlLnNldEl0ZW0oc2Vzc2lvbkVtYWlsTmFtZSxlbWFpbCk7IHVwZGF0',
+        'ZURhc2hib2FyZFZpc2liaWxpdHkoKTsgc2hvd05vdGljZSgkKCdsb2dpbk5vdGljZScpLCdBZG1pbiBzZXNzaW9uIHZhbGlkYXRlZC4gTG9hZGluZyBjdXJy',
+        'ZW50IGRhc2hib2FyZCBkYXRh4oCmJywnc3VjY2VzcycpOyBhd2FpdCBsb2FkRGFzaGJvYXJkKCk7CiAgICB9IGNhdGNoKGVycm9yKSB7IHNlc3Npb25TdG9y',
+        'YWdlLnJlbW92ZUl0ZW0oc2Vzc2lvbktleU5hbWUpOyBzZXNzaW9uU3RvcmFnZS5yZW1vdmVJdGVtKHNlc3Npb25FbWFpbE5hbWUpOyBzaG93Tm90aWNlKCQo',
+        'J2xvZ2luTm90aWNlJyksYFNpZ24taW4gZmFpbGVkOiAke2Vycm9yLm1lc3NhZ2V9YCwnZXJyb3InKTsgfQogICAgZmluYWxseSB7IGJ1dHRvbi5kaXNhYmxl',
+        'ZD1mYWxzZTsgYnV0dG9uLnRleHRDb250ZW50PSdPcGVuIG9wZXJhdGlvbnMgZGFzaGJvYXJkJzsgfQogIH0pOwogICQoJ2xvZ291dEJ0bicpLmFkZEV2ZW50',
+        'TGlzdGVuZXIoJ2NsaWNrJywoKT0+bG9nb3V0KCkpOwogICQoJ3JlZnJlc2hCdG4nKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsbG9hZERhc2hib2FyZCk7',
+        'CiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLnRhYicpLmZvckVhY2goYnRuPT5idG4uYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT5hY3RpdmF0',
+        'ZVRhYihidG4uZGF0YXNldC50YWIpKSk7CiAgJCgnaW52ZW50b3J5Rm9ybScpLmFkZEV2ZW50TGlzdGVuZXIoJ3N1Ym1pdCcsYXN5bmMgZXZlbnQ9PnsKICAg',
+        'IGV2ZW50LnByZXZlbnREZWZhdWx0KCk7IGhpZGVOb3RpY2UoJCgnaW52ZW50b3J5Tm90aWNlJykpOwogICAgY29uc3QgaWQ9JCgnaW52ZW50b3J5SWQnKS52',
+        'YWx1ZTsKICAgIGNvbnN0IHBheWxvYWQ9e3NrdTokKCdpbnZTa3UnKS52YWx1ZS50cmltKCksbmFtZTokKCdpbnZOYW1lJykudmFsdWUudHJpbSgpLGNhdGVn',
+        'b3J5OiQoJ2ludkNhdGVnb3J5JykudmFsdWUudHJpbSgpLHF1YW50aXR5X29uX2hhbmQ6TnVtYmVyKCQoJ2ludlF1YW50aXR5JykudmFsdWUpLGxvd19zdG9j',
+        'a190aHJlc2hvbGQ6TnVtYmVyKCQoJ2ludlRocmVzaG9sZCcpLnZhbHVlKSx1bml0X2Nvc3Q6TnVtYmVyKCQoJ2ludlVuaXRDb3N0JykudmFsdWV8fDApLHNh',
+        'bGVfcHJpY2U6TnVtYmVyKCQoJ2ludlNhbGVQcmljZScpLnZhbHVlfHwwKX07CiAgICBjb25zdCBidXR0b249JCgnaW52ZW50b3J5U3VibWl0Jyk7IGJ1dHRv',
+        'bi5kaXNhYmxlZD10cnVlOyBidXR0b24udGV4dENvbnRlbnQ9aWQ/J1NhdmluZ+KApic6J0NyZWF0aW5n4oCmJzsKICAgIHRyeSB7CiAgICAgIGlmKGlkKSBh',
+        'd2FpdCBhZG1pblJlcXVlc3QoYC9hcGkvb3BzL2FkbWluL2ludmVudG9yeS8ke2VuY29kZVVSSUNvbXBvbmVudChpZCl9YCwnUEFUQ0gnLHBheWxvYWQpOwog',
+        'ICAgICBlbHNlIGF3YWl0IGFkbWluUmVxdWVzdCgnL2FwaS9vcHMvYWRtaW4vaW52ZW50b3J5JywnUE9TVCcscGF5bG9hZCk7CiAgICAgIHJlc2V0SW52ZW50',
+        'b3J5Rm9ybSgpOyBzaG93Tm90aWNlKCQoJ2ludmVudG9yeU5vdGljZScpLGlkPydJbnZlbnRvcnkgaXRlbSB1cGRhdGVkLic6J0ludmVudG9yeSBpdGVtIGNy',
+        'ZWF0ZWQuJywnc3VjY2VzcycpOyBhd2FpdCBsb2FkRGFzaGJvYXJkKCk7CiAgICB9IGNhdGNoKGVycm9yKXtzaG93Tm90aWNlKCQoJ2ludmVudG9yeU5vdGlj',
+        'ZScpLGBJbnZlbnRvcnkgc2F2ZSBmYWlsZWQ6ICR7ZXJyb3IubWVzc2FnZX1gLCdlcnJvcicpO30KICAgIGZpbmFsbHkge2J1dHRvbi5kaXNhYmxlZD1mYWxz',
+        'ZTsgYnV0dG9uLnRleHRDb250ZW50PSQoJ2ludmVudG9yeUlkJykudmFsdWU/J1NhdmUgY2hhbmdlcyc6J0NyZWF0ZSBpdGVtJzt9CiAgfSk7CiAgJCgnY2Fu',
+        'Y2VsSW52ZW50b3J5RWRpdCcpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxyZXNldEludmVudG9yeUZvcm0pOwogICQoJ2ludmVudG9yeVRhYmxlJykuYWRk',
+        'RXZlbnRMaXN0ZW5lcignY2xpY2snLGV2ZW50PT57CiAgICBjb25zdCBidXR0b249ZXZlbnQudGFyZ2V0LmNsb3Nlc3QoJy5lZGl0LWludmVudG9yeScpOyBp',
+        'ZighYnV0dG9uKXJldHVybjsKICAgIGNvbnN0IGl0ZW09c3RhdGUuaW52ZW50b3J5LmZpbmQoeD0+U3RyaW5nKGl0ZW1JZCh4KSk9PT1idXR0b24uZGF0YXNl',
+        'dC5pZCk7IGlmKCFpdGVtKXJldHVybjsKICAgICQoJ2ludmVudG9yeUlkJykudmFsdWU9U3RyaW5nKGl0ZW1JZChpdGVtKSk7ICQoJ2ludlNrdScpLnZhbHVl',
+        'PWl0ZW0uc2t1Pz8nJzsgJCgnaW52TmFtZScpLnZhbHVlPWl0ZW0ubmFtZT8/Jyc7ICQoJ2ludlF1YW50aXR5JykudmFsdWU9aXRlbS5xdWFudGl0eV9vbl9o',
+        'YW5kPz8nJzsgJCgnaW52VGhyZXNob2xkJykudmFsdWU9aXRlbS5sb3dfc3RvY2tfdGhyZXNob2xkPz8nJzsgJCgnaW52Q2F0ZWdvcnknKS52YWx1ZT1pdGVt',
+        'LmNhdGVnb3J5Pz8nJzsgJCgnaW52VW5pdENvc3QnKS52YWx1ZT1pdGVtLnVuaXRfY29zdD8/MDsgJCgnaW52U2FsZVByaWNlJykudmFsdWU9aXRlbS5zYWxl',
+        'X3ByaWNlPz8wOwogICAgJCgnaW52ZW50b3J5Rm9ybVRpdGxlJykudGV4dENvbnRlbnQ9J1VwZGF0ZSBpbnZlbnRvcnkgaXRlbSc7ICQoJ2ludmVudG9yeVN1',
+        'Ym1pdCcpLnRleHRDb250ZW50PSdTYXZlIGNoYW5nZXMnOyAkKCdjYW5jZWxJbnZlbnRvcnlFZGl0JykuY2xhc3NMaXN0LnJlbW92ZSgnaGlkZGVuJyk7ICQo',
+        'J2ludmVudG9yeUZvcm0nKS5zY3JvbGxJbnRvVmlldyh7YmVoYXZpb3I6J3Ntb290aCcsYmxvY2s6J2NlbnRlcid9KTsKICB9KTsKICAkKCdhZGRMaW5lSXRl',
+        'bScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywoKT0+YWRkTGluZUl0ZW0oKSk7CiAgJCgnb3JkZXJGb3JtJykuYWRkRXZlbnRMaXN0ZW5lcignc3VibWl0',
+        'Jyxhc3luYyBldmVudD0+ewogICAgZXZlbnQucHJldmVudERlZmF1bHQoKTsgaGlkZU5vdGljZSgkKCdvcmRlck5vdGljZScpKTsKICAgIGNvbnN0IGl0ZW1z',
+        'PUFycmF5LmZyb20oZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnLmxpbmUtaXRlbScpKS5tYXAocm93PT4oe3NrdTpyb3cucXVlcnlTZWxlY3RvcignLmxp',
+        'bmUtc2t1JykudmFsdWUudHJpbSgpLHByb2R1Y3RfbmFtZTpyb3cucXVlcnlTZWxlY3RvcignLmxpbmUtbmFtZScpLnZhbHVlLnRyaW0oKSxxdWFudGl0eTpO',
+        'dW1iZXIocm93LnF1ZXJ5U2VsZWN0b3IoJy5saW5lLXF1YW50aXR5JykudmFsdWUpLHVuaXRfcHJpY2U6TnVtYmVyKHJvdy5xdWVyeVNlbGVjdG9yKCcubGlu',
+        'ZS1wcmljZScpLnZhbHVlKX0pKTsKICAgIGNvbnN0IHBheWxvYWQ9e29yZGVyX3R5cGU6JCgnb3JkZXJLaW5kJykudmFsdWUsY29tcGFueV9uYW1lOiQoJ29y',
+        'ZGVyQ29tcGFueScpLnZhbHVlLnRyaW0oKSxjb250YWN0X2VtYWlsOiQoJ29yZGVyQ29udGFjdEVtYWlsJykudmFsdWUudHJpbSgpLGNvbnRhY3RfbW9iaWxl',
+        'OiQoJ29yZGVyUGhvbmUnKS52YWx1ZS50cmltKCksZXhwZWN0ZWRfZGVsaXZlcnk6JCgnZXhwZWN0ZWREZWxpdmVyeScpLnZhbHVlLGl0ZW1zfTsKICAgIGNv',
+        'bnN0IGJ1dHRvbj0kKCdvcmRlclN1Ym1pdCcpOyBidXR0b24uZGlzYWJsZWQ9dHJ1ZTsgYnV0dG9uLnRleHRDb250ZW50PSdDcmVhdGluZyBvcmRlcuKApic7',
+        'CiAgICB0cnkgeyBhd2FpdCBhZG1pblJlcXVlc3QoJy9hcGkvb3BzL2FkbWluL29yZGVycycsJ1BPU1QnLHBheWxvYWQpOyBldmVudC5jdXJyZW50VGFyZ2V0',
+        'LnJlc2V0KCk7ICQoJ2xpbmVJdGVtcycpLmlubmVySFRNTD0nJzsgYWRkTGluZUl0ZW0oKTsgc2hvd05vdGljZSgkKCdvcmRlck5vdGljZScpLCdPcmRlciB3',
+        'YXMgYWNjZXB0ZWQgYnkgdGhlIEFQSS4gRW1haWwgZGVsaXZlcnkgaXMgbm90IGNvbmZpcm1lZC4nLCdzdWNjZXNzJyk7IGF3YWl0IGxvYWREYXNoYm9hcmQo',
+        'KTsgfQogICAgY2F0Y2goZXJyb3Ipe3Nob3dOb3RpY2UoJCgnb3JkZXJOb3RpY2UnKSxgT3JkZXIgY291bGQgbm90IGJlIGNyZWF0ZWQ6ICR7ZXJyb3IubWVz',
+        'c2FnZX1gLCdlcnJvcicpO30KICAgIGZpbmFsbHkge2J1dHRvbi5kaXNhYmxlZD1mYWxzZTsgYnV0dG9uLnRleHRDb250ZW50PSdDcmVhdGUgb3JkZXInO30K',
+        'ICB9KTsKICAkKCdvcmRlcnNUYWJsZScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxhc3luYyBldmVudD0+ewogICAgY29uc3QgYnV0dG9uPWV2ZW50LnRh',
+        'cmdldC5jbG9zZXN0KCcuc2F2ZS1vcmRlci1zdGF0dXMnKTsgaWYoIWJ1dHRvbilyZXR1cm47CiAgICBjb25zdCByb3c9YnV0dG9uLmNsb3Nlc3QoJ3RyJyk7',
+        'IGNvbnN0IHN0YXR1cz1yb3cucXVlcnlTZWxlY3RvcignLm9yZGVyLXN0YXR1cycpLnZhbHVlOyBjb25zdCBub3RlPXJvdy5xdWVyeVNlbGVjdG9yKCcub3Jk',
+        'ZXItbm90ZScpLnZhbHVlLnRyaW0oKTsgYnV0dG9uLmRpc2FibGVkPXRydWU7IGJ1dHRvbi50ZXh0Q29udGVudD0nU2F2aW5n4oCmJzsKICAgIHRyeSB7IGF3',
+        'YWl0IGFkbWluUmVxdWVzdChgL2FwaS9vcHMvYWRtaW4vb3JkZXJzLyR7ZW5jb2RlVVJJQ29tcG9uZW50KGJ1dHRvbi5kYXRhc2V0LmlkKX0vc3RhdHVzYCwn',
+        'UEFUQ0gnLHtzdGF0dXMsbm90ZX0pOyBzaG93Tm90aWNlKCQoJ2Rhc2hib2FyZE5vdGljZScpLCdPcmRlciBzdGF0dXMgdXBkYXRlZC4nLCdzdWNjZXNzJyk7',
+        'IGF3YWl0IGxvYWREYXNoYm9hcmQoKTsgfQogICAgY2F0Y2goZXJyb3Ipe3Nob3dOb3RpY2UoJCgnZGFzaGJvYXJkTm90aWNlJyksYE9yZGVyIHN0YXR1cyB1',
+        'cGRhdGUgZmFpbGVkOiAke2Vycm9yLm1lc3NhZ2V9YCwnZXJyb3InKTtidXR0b24uZGlzYWJsZWQ9ZmFsc2U7YnV0dG9uLnRleHRDb250ZW50PSdTYXZlJzt9',
+        'CiAgfSk7CiAgJCgnZmVlZGJhY2tUYWJsZScpLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxhc3luYyBldmVudD0+ewogICAgY29uc3QgYnV0dG9uPWV2ZW50',
+        'LnRhcmdldC5jbG9zZXN0KCcuZmVlZGJhY2stc3RhdHVzJyk7IGlmKCFidXR0b24pcmV0dXJuOyBidXR0b24uZGlzYWJsZWQ9dHJ1ZTsKICAgIHRyeSB7IGF3',
+        'YWl0IGFkbWluUmVxdWVzdChgL2FwaS9vcHMvYWRtaW4vZmVlZGJhY2svJHtlbmNvZGVVUklDb21wb25lbnQoYnV0dG9uLmRhdGFzZXQuaWQpfWAsJ1BBVENI',
+        'Jyx7c3RhdHVzOmJ1dHRvbi5kYXRhc2V0LnN0YXR1c30pOyBzaG93Tm90aWNlKCQoJ2Rhc2hib2FyZE5vdGljZScpLGBGZWVkYmFjayBtYXJrZWQgJHtidXR0',
+        'b24uZGF0YXNldC5zdGF0dXN9LmAsJ3N1Y2Nlc3MnKTsgYXdhaXQgbG9hZERhc2hib2FyZCgpOyB9CiAgICBjYXRjaChlcnJvcil7c2hvd05vdGljZSgkKCdk',
+        'YXNoYm9hcmROb3RpY2UnKSxgRmVlZGJhY2sgdXBkYXRlIGZhaWxlZDogJHtlcnJvci5tZXNzYWdlfWAsJ2Vycm9yJyk7YnV0dG9uLmRpc2FibGVkPWZhbHNl',
+        'O30KICB9KTsKICAkKCdsaW5lSXRlbXMnKS5pbm5lckhUTUw9Jyc7IGFkZExpbmVJdGVtKCk7CiAgdXBkYXRlRGFzaGJvYXJkVmlzaWJpbGl0eSgpOwogIGlm',
+        'KHNlc3Npb25TdG9yYWdlLmdldEl0ZW0oc2Vzc2lvbktleU5hbWUpJiZzZXNzaW9uU3RvcmFnZS5nZXRJdGVtKHNlc3Npb25FbWFpbE5hbWUpKSBsb2FkRGFz',
+        'aGJvYXJkKCk7CiAgY2hlY2tIZWFsdGgoKTsKfSkoKTsKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo='
+      ].join('');
+      let loaded = false;
+      let previousBodyOverflow = '';
+      function openOperations() {
+        previousBodyOverflow = document.body.style.overflow;
+        overlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (!loaded) {
+          const binary = atob(encodedOperationsDocument);
+          const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+          frame.srcdoc = new TextDecoder('utf-8').decode(bytes);
+          loaded = true;
+        }
+        close.focus();
+      }
+      function closeOperations() {
+        overlay.hidden = true;
+        document.body.style.overflow = previousBodyOverflow;
+        launch.focus();
+      }
+      launch.addEventListener('click', openOperations);
+      close.addEventListener('click', closeOperations);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !overlay.hidden) closeOperations();
+      });
+    })();
+  </script>
+
+</body>
+
+</html>
